@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ДНК твоєї справи — тест від For You</title>
+<meta name="description" content="2 хвилини, 9 запитань: дізнайся ДНК своєї справи і топ-3 задачі, які варто автоматизувати першими.">
+<style>
+:root{--bg:#26201c;--ink:255,190,110;--line:rgba(255,200,130,.36);--tx:#fffaf3;--mut:#ded1c2;--acc:#f0a040;--acc2:#ffd07a;--pk:#ff8a7a;--warn:#ffe0a0;--onacc:#24160a;--panel:rgba(44,37,32,.92);--card:rgba(66,55,47,.82);--field:#1f1a17;--bot:#3a312b;--me:#6b4a2a;--glow1:#8a552555;--glow2:#7a3f2444;--glow3:#6a543a33;--btn1:#655142;--btn2:#544336;--btntx:#fffaf3;--btnsh:#1f1712;--hov1:#ffd27a;--hov2:#f0a040;--hovtx:#24160a;--hovsh:#8a5a12;--halo1:#ffe2b8bb;--halo2:#f0a04055;--star:.18;--deep1:#5a402b;--deep2:#342720;--bubble2:#fff8ee;--bubedge:#e3cdb0;--h1a:#fff;--h1b:#ffd9a0;--grad2:#ffe0a3;--r:18px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;min-height:100vh;background:radial-gradient(900px 500px at 15% -10%,var(--glow1),transparent),radial-gradient(800px 500px at 100% 20%,var(--glow2),transparent),radial-gradient(700px 500px at 50% 110%,var(--glow3),transparent),var(--bg);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(var(--ink),.06) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.06) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%);animation:grid 14s linear infinite;pointer-events:none}
+@keyframes grid{to{background-position:44px 44px}}
+.wrap{position:relative;max-width:680px;margin:0 auto;padding:0 16px 48px}
+.hud{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
+.brand{font-weight:800;letter-spacing:.5px}.brand span{color:var(--acc2)}
+.lvl{margin-left:auto;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:1px;color:var(--acc2);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;visibility:hidden}
+.show .lvl{visibility:visible}
+.cl{display:flex;justify-content:space-between;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:1.5px;text-transform:uppercase;margin:10px 0 5px}
+.cl b{color:var(--acc)}.cl span{color:var(--acc2)}
+.chain{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;position:relative}
+.cd{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.5px;text-align:center;padding:9px 0;border-radius:9px;border:1px solid var(--line);color:var(--mut);background:var(--field);transition:.35s}
+.cd.on{color:var(--c);border-color:var(--c);box-shadow:0 0 10px -2px var(--c)}
+.cd.cur{color:var(--acc2);border-color:var(--acc2);animation:pulse 1.2s infinite}
+.rna{height:16px;position:relative;margin:0}
+.rna i{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed rgba(var(--ink),.25);transform:translateX(-1px);transition:.35s}
+.rna i.on{border-color:var(--c)}
+.am:before{content:"";position:absolute;left:5.5%;right:5.5%;top:50%;height:2px;background:rgba(var(--ink),.2)}
+.bd{position:relative;aspect-ratio:1;border-radius:50%;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font:800 12px ui-monospace,Menlo,monospace;color:transparent;background:var(--field);max-width:46px;width:100%;margin:0 auto}
+.bd.on{background:var(--c);border:2px solid #fff3;color:var(--onacc);box-shadow:0 0 16px -2px var(--c);animation:bead .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bead{0%{transform:translateY(-34px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pulse{50%{opacity:.45}}
+@media(min-width:900px){.cd{font-size:13px;padding:11px 0}.bd{font-size:15px}.cl{font-size:12px}}
+.tag{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc2);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px}
+h1{font-size:36px;line-height:1.1;margin:16px 0 12px;background:linear-gradient(90deg,var(--h1a),var(--h1b) 50%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:23px;line-height:1.25;margin:6px 0 6px}
+p{margin:0 0 12px}.mut{color:var(--mut)}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.35)}.glass.ent{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.q{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:1.5px;color:var(--pk);text-transform:uppercase}
+.hint{font-size:14px;color:var(--mut);margin:0 0 12px}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt{position:relative;font:inherit;text-align:left;color:var(--tx);background:var(--field);border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-height:54px;cursor:pointer;display:flex;gap:12px;align-items:center;width:100%;transition:transform .15s,border-color .15s,box-shadow .15s}
+.opt:hover,.opt:focus-visible{border-color:var(--acc);outline:0;transform:translateY(-2px);box-shadow:0 6px 22px rgba(var(--ink),.25)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 13px ui-monospace,Menlo,monospace;color:var(--mut);background:rgba(var(--ink),.08)}
+.opt.on{border-color:var(--acc2);background:linear-gradient(90deg,color-mix(in srgb,var(--acc2) 16%,transparent),var(--field));box-shadow:0 0 0 1px var(--acc2),0 6px 26px color-mix(in srgb,var(--acc2) 25%,transparent);animation:pop .3s}
+.opt.on .k{background:var(--acc2);color:var(--onacc);border-color:var(--acc2)}
+@keyframes pop{40%{transform:scale(1.025)}}
+.btn{display:inline-block;font:inherit;font-weight:800;cursor:pointer;border:0;text-decoration:none;background:linear-gradient(90deg,var(--acc2),var(--grad2));color:var(--onacc);padding:15px 26px;border-radius:14px;font-size:17px;min-height:52px;box-shadow:0 8px 30px color-mix(in srgb,var(--acc2) 35%,transparent);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn[disabled]{opacity:.35;cursor:not-allowed;box-shadow:none;transform:none}
+.btn.ghost{background:var(--field);color:var(--tx);border:1px solid var(--line);font-weight:600;font-size:15px;padding:11px 18px;min-height:46px;box-shadow:none}
+.nav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:8px}
+input[type=text]{width:100%;font:inherit;color:var(--tx);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:13px;margin:6px 0 10px}
+input:focus{outline:0;border-color:var(--acc2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 12px;font-size:14px}
+.chips b{color:var(--acc2)}
+.small{font-size:13px;color:var(--mut)}
+.load{text-align:center;padding:50px 0 30px}
+.dna-spin{width:90px;height:90px;margin:0 auto 20px;border-radius:50%;border:3px solid transparent;border-top-color:var(--acc2);border-right-color:var(--acc);animation:r 1s linear infinite;box-shadow:0 0 40px color-mix(in srgb,var(--acc2) 30%,transparent)}
+@keyframes r{to{transform:rotate(360deg)}}
+.lbar{height:8px;border-radius:5px;background:rgba(var(--ink),.14);overflow:hidden;max-width:320px;margin:0 auto 14px}.lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width 2.1s ease}
+.hero{position:relative;text-align:center;border:1px solid var(--acc);border-radius:22px;padding:22px 16px;margin:12px 0;background:radial-gradient(400px 200px at 50% 0,rgba(var(--ink),.35),transparent),linear-gradient(160deg,var(--deep1),var(--deep2));box-shadow:0 0 50px rgba(var(--ink),.25);animation:in .5s both;overflow:hidden}
+.hero .ic{font-size:54px;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--acc2) 60%,transparent));animation:fl2 3s ease-in-out infinite}
+@keyframes fl2{50%{transform:translateY(-5px)}}
+.hero h2{font-size:26px;margin:6px 0}
+.rar{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:2px;color:var(--warn);text-transform:uppercase}
+.stats{margin:14px 0 0;text-align:left}
+.stat{display:grid;grid-template-columns:130px 1fr 38px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.stat .bar{height:9px;border-radius:5px;background:rgba(var(--ink),.15);overflow:hidden}.stat .bar i{display:block;height:100%;width:0;border-radius:5px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.stat em{font:700 13px ui-monospace,Menlo,monospace;font-style:normal;text-align:right}
+dl{margin:0}dt{font-size:12px;color:var(--mut);margin-top:10px;font-family:ui-monospace,Menlo,monospace;letter-spacing:1px;text-transform:uppercase}dd{margin:2px 0 0}
+.quest{position:relative;border:1px solid var(--line);border-left:4px solid var(--acc2);background:var(--card);border-radius:16px;padding:14px 14px 12px;margin:12px 0;animation:in .5s both}
+.quest:nth-child(2){animation-delay:.12s;border-left-color:var(--acc)}.quest:nth-child(3){animation-delay:.24s;border-left-color:var(--pk)}
+.quest .qh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.quest .n{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--onacc)}
+.quest .xp{margin-left:auto;font:700 12px ui-monospace,Menlo,monospace;color:var(--warn);white-space:nowrap}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.badges span{font-size:13px;border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent);border-radius:999px;padding:5px 12px}
+.cta{margin:26px 0 10px;text-align:center}
+.cta .btn{font-size:18px;padding:17px 28px;animation:glow 2s infinite}
+@keyframes glow{50%{box-shadow:0 8px 46px color-mix(in srgb,var(--acc2) 70%,transparent)}}
+.conf{position:fixed;top:-10px;width:9px;height:13px;border-radius:2px;animation:fall linear forwards;pointer-events:none;z-index:9}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+.intro .stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.intro .stat3 div{text-align:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 6px}.intro .stat3 b{display:block;font-size:24px;color:var(--acc2)}.intro .stat3 span{font-size:12px;color:var(--mut)}
+@media(min-width:900px){body{font-size:17px}h1{font-size:50px}h2{font-size:27px}.wrap{max-width:720px}}
+@media(max-width:400px){.stat{grid-template-columns:104px 1fr 34px}h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="hud"><div class="brand">For <span>You</span></div><div class="lvl" id="lvl"></div></div>
+  <div id="chain" aria-hidden="true"></div>
+  <main id="view" aria-live="polite"></main>
+</div>
+<script>
+var BOT="../?src=dna#dirs";
+var CAND={
+A:{n:"Автовідповіді на типові питання",d:"Бот у Telegram чи на сайті відповідає на однакові питання одразу, а складні передає тобі.",c:"проста"},
+B:{n:"Прийом заявок і записів",d:"Клієнт сам лишає заявку чи обирає час, а ти отримуєш готове повідомлення замість переписки.",c:"проста"},
+C:{n:"Нагадування й повторні продажі",d:"Система сама нагадує про запис, оплату чи повторну покупку, і клієнти не губляться.",c:"проста"},
+D:{n:"Рахунки, документи, оплати",d:"Шаблони й автоматичне виставлення рахунків та документів замість ручного набору.",c:"середня"},
+E:{n:"Облік клієнтів і замовлень",d:"Одне місце для клієнтів і замовлень замість таблиць і чатів, з нагадуваннями.",c:"середня"},
+F:{n:"Звіти й цифри",d:"Виручка, витрати й прибуток збираються самі, і ти бачиш, що саме приносить гроші.",c:"середня"},
+G:{n:"Контент і публікації",d:"Заготовки, розклад і автопублікація, щоб пости виходили без щоденних зусиль.",c:"проста"},
+H:{n:"Пошук і відбір нових клієнтів",d:"Автоматичний збір і первинна перевірка запитів, щоб ти говорив лише з потрібними людьми.",c:"середня"},
+I:{n:"Координація команди й контроль",d:"Задачі, терміни й статуси в одному місці, без «а що там із замовленням?».",c:"середня"}
+};
+var ORDER="BACEDFIHG".split("");
+var SECT={s:{n:"Послуги та сервіс",d:"BAC"},t:{n:"Торгівля, інтернет-магазин",d:"ECA"},b:{n:"Краса, здоров'я, догляд",d:"BCA"},e:{n:"Освіта, експертність, консалтинг",d:"HCD"},p:{n:"Виробництво, їжа, HoReCa",d:"EIF"},o:{n:"Інша сфера",d:"ABE"}};
+var Q=[
+{k:"sector",t:"У якій сфері твоя справа?",h:"Обери одне",o:[["s","Послуги та сервіс (майстри, ремонт, будівництво)"],["t","Торгівля, інтернет-магазин"],["b","Краса, здоров'я, догляд (салони, клініки, тварини)"],["e","Освіта, експертність, консалтинг"],["p","Виробництво, їжа, HoReCa"],["o","Інше"]]},
+{k:"team",t:"Скільки вас у справі?",h:"Обери одне",o:[["s","Працюю сам(а)"],["s5","2–5 людей"],["s20","6–20 людей"],["s20p","Понад 20"]]},
+{k:"ch",t:"Звідки приходять клієнти?",h:"До 3 варіантів",max:3,o:[["ig","Instagram і соцмережі"],["tg","Telegram і месенджери"],["web","Google і сайт"],["wom","Сарафанне радіо"],["ads","Реклама"],["mp","Маркетплейси"]]},
+{k:"tasks",t:"Що ти чи команда робите вручну регулярно?",h:"До 4 варіантів",max:4,o:[["A","Відповідаю на однакові питання"],["B","Приймаю заявки та записи"],["C","Нагадую клієнтам"],["D","Виставляю рахунки, документи, приймаю оплати"],["E","Веду клієнтів і замовлення в таблицях"],["F","Збираю звіти й рахую цифри"],["G","Пишу пости й контент"],["H","Шукаю нових клієнтів"],["I","Координую команду й контролюю виконання"]]},
+{k:"time",t:"Скільки часу в день забирає рутина?",h:"Обери одне",o:[["t1","До години"],["t2","1–2 години"],["t3","3–4 години"],["t4","Більшу частину дня"]]},
+{k:"loss",t:"Де ти втрачаєш гроші?",h:"До 2 варіантів",max:2,o:[["lead","Заявки лишаються без швидкої відповіді"],["once","Клієнти купують раз і не повертаються"],["unk","Не знаю, що саме приносить прибуток"],["err","Помилки й переробки"],["ads","Реклама без віддачі"],["forget","Клієнти забувають про запис чи оплату"]]},
+{k:"speed",t:"Як швидко клієнт отримує першу відповідь?",h:"Обери одне",o:[["now","Миттєво"],["hour","До години"],["hours","Кілька годин"],["free","Коли з'явиться вільна хвилина (ввечері й у вихідні заявки чекають)"]]},
+{k:"tools",t:"Чим ти користуєшся в роботі?",h:"Обери одне",o:[["msg","Месенджери, телефон і таблиці"],["crm","Є CRM, але користуюсь не на повну"],["mess","Багато сервісів, але вони не пов'язані"],["one","Усе зв'язано в одну систему"]]},
+{k:"main",t:"Яку одну щоденну задачу ти віддав би першою?",h:"Обери одне, а за бажанням напиши назву справи",one:1}
+];
+Q[8].o=Q[3].o;
+var TYPES={
+leak:{ic:"💬",n:"Заявки, що тікають",d:"Клієнти пишуть, а відповідь приходить із запізненням. Саме тут найшвидше можна повернути гроші, які зараз не доходять до тебе."},
+chaos:{ic:"🧩",n:"Хаос у даних",d:"Інформація розкидана по чатах і таблицях, тому важко побачити, що працює. Порядок у даних дає ясність і в грошах."},
+cond:{ic:"🎛️",n:"Ручний диригент",d:"Ти тримаєш усе на собі, і рутина з'їдає час, який можна віддати розвитку. Передай повторювані кроки системі."},
+ok:{ic:"🌱",n:"Налагоджена система",d:"База вже міцна. Автоматизація тут про зростання: що масштабувати й де додати швидкості."}
+};
+var a={},step=-1,view=document.getElementById("view"),app=document.getElementById("app");
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function has(arr,v){return (arr||[]).indexOf(v)>-1}
+function lbl(q,v){for(var i=0;i<q.o.length;i++)if(q.o[i][0]===v)return q.o[i][1];return v}
+function qOf(k){for(var i=0;i<Q.length;i++)if(Q[i].k===k)return Q[i]}
+function compute(a){
+  var sc={};"ABCDEFGHI".split("").forEach(function(x){sc[x]=0});
+  (a.tasks||[]).forEach(function(x){sc[x]+=3});
+  if(a.main)sc[a.main]+=4;
+  var ln={lead:"AB",once:"C",unk:"F",err:"DI",ads:"HF",forget:"C"};
+  (a.loss||[]).forEach(function(l){(ln[l]||"").split("").forEach(function(x){sc[x]+=2})});
+  if(a.speed==="hours"){sc.A+=1;sc.B+=1}
+  if(a.speed==="free"){sc.A+=2;sc.B+=2}
+  if(a.tools==="msg")sc.E+=2;
+  if(a.tools==="mess"){sc.E+=1;sc.F+=1;sc.I+=1}
+  if(a.team==="s"){sc.A+=1;sc.B+=1}
+  if(a.team==="s20"||a.team==="s20p")sc.I+=1;
+  var top=ORDER.slice().sort(function(x,y){return sc[y]-sc[x]||ORDER.indexOf(x)-ORDER.indexOf(y)});
+  var res=top.filter(function(x){return sc[x]>0}).slice(0,3);
+  var def=(SECT[a.sector]||SECT.o).d.split("");
+  def.forEach(function(x){if(res.length<3&&res.indexOf(x)<0)res.push(x)});
+  var t=a.tasks||[];
+  var leak=(a.speed==="hours"?2:a.speed==="free"?3:0)+(has(a.loss,"lead")?2:0)+(has(a.loss,"forget")?1:0)+((has(t,"A")||has(t,"B"))?1:0);
+  var chaos=(a.tools==="msg"?3:a.tools==="mess"?2:a.tools==="crm"?1:0)+(has(a.loss,"unk")?2:0)+((has(t,"E")||has(t,"F"))?1:0);
+  var cond=(a.time==="t3"?2:a.time==="t4"?3:0)+((a.team==="s"||a.team==="s5")?2:0)+(t.length>=4?1:0);
+  var mx=Math.max(leak,chaos,cond),type="ok";
+  if(mx>1)type=leak===mx?"leak":chaos===mx?"chaos":"cond";
+  return{top:res,type:type,idx:{leak:leak,chaos:chaos,cond:cond}};
+}
+function why(x,a){
+  if(has(a.tasks,x)||a.main===x){var q=qOf("tasks");return "Бо ти обрав(ла): «"+lbl(q,x)+"»."}
+  if((x==="A"||x==="B")&&(a.speed==="hours"||a.speed==="free"))return "Бо клієнт чекає на першу відповідь довше, ніж хотілося б.";
+  if(x==="E"&&(a.tools==="msg"||a.tools==="mess"))return "Бо клієнти й замовлення живуть у чатах і таблицях.";
+  if(x==="C"&&(has(a.loss,"once")||has(a.loss,"forget")))return "Бо клієнти не повертаються або забувають про запис.";
+  if(x==="F"&&has(a.loss,"unk"))return "Бо складно побачити, що саме приносить прибуток.";
+  if(x==="H"&&has(a.loss,"ads"))return "Бо реклама не завжди окупається.";
+  if(x==="I"||x==="D")if(has(a.loss,"err"))return "Бо помилки й переробки забирають гроші.";
+  return "Підходить твоїй сфері й допоможе швидко зняти рутину.";
+}
+var HRS={t1:.5,t2:1.5,t3:3.5,t4:5};
+var COL=["#f0a040","#4df0b4","#ff5fa8","#ffcf6b","#ffe0a3","#b58cff","#4df0b4","#ff8f5f","#f0a040"];
+var CODON=["ATG","GCT","TAC","CGA","TTA","GGC","ACG","CAT","TGC"];
+var BC=["#f0a040","#4df0b4","#ff5fa8","#ffcf6b","#b58cff","#ff8f5f"],AL="ABCDEF";
+var chain=document.getElementById("chain"),lvl=document.getElementById("lvl");
+(function(){var h='<div class="cl"><b>ДНК · питання</b><span>кодони</span></div><div class="chain">',i;
+  for(i=0;i<9;i++)h+='<div class="cd">'+CODON[i]+'</div>';
+  h+='</div><div class="rna chain" style="display:grid">';for(i=0;i<9;i++)h+='<div style="position:relative"><i style="left:50%"></i></div>';
+  h+='</div><div class="chain am">';for(i=0;i<9;i++)h+='<div class="bd"></div>';
+  h+='</div><div class="cl"><b>Білок · відповіді</b><span>амінокислоти</span></div>';chain.innerHTML=h})();
+function setProg(){
+  var cd=chain.querySelectorAll(".cd"),bd=chain.querySelectorAll(".bd"),rr=chain.querySelectorAll(".rna i"),lit=step<0?0:Math.min(step,Q.length);
+  for(var i=0;i<9;i++){var on=i<lit,q=Q[i],v=a[q.k],f=Array.isArray(v)?v[0]:v,ix=0;
+    for(var j=0;j<q.o.length;j++)if(q.o[j][0]===f)ix=j;
+    var c=BC[ix%6];
+    cd[i].className="cd"+(on?" on":(i===lit&&step>=0&&step<Q.length?" cur":""));cd[i].style.setProperty("--c",c);
+    rr[i].className=on?"on":"";rr[i].style.setProperty("--c",c);
+    bd[i].className="bd"+(on?" on":"");bd[i].style.setProperty("--c",c);bd[i].textContent=on?AL[ix%6]:""}
+  lvl.textContent=step>=0&&step<Q.length?"ПИТАННЯ "+(step+1)+"/"+Q.length:"";
+  app.classList.toggle("show",step>=0&&step<Q.length)}
+function start(){
+  view.innerHTML='<div class="intro"><span class="tag">Безкоштовно · 2 хвилини</span><h1>Розшифруй ДНК своєї справи</h1><p class="mut">Пройди 9 кодонів: кожне питання — кодон твоєї ДНК, кожна відповідь стає амінокислотою в ланцюжку білка. У фіналі ланцюжок складеться в карту твоєї справи: клас і три квести на автоматизацію. Без промтів і ІІ-чатів.</p><div class="stat3"><div><b>9</b><span>кодонів</span></div><div><b>2</b><span>хвилини</span></div><div><b>3</b><span>квести в нагороду</span></div></div><button class="btn" id="go">▶ Почати гру</button><p class="small" style="margin-top:14px">Відповіді лишаються в твоєму браузері й нікуди не надсилаються.</p></div>';
+  document.getElementById("go").onclick=function(){a={};step=0;lastStep=-9;render()};setProg()}
+var lastStep=-9;
+function render(){
+  setProg();var ent=step!==lastStep;lastStep=step;var q=Q[step],cur=a[q.k],multi=!!q.max,L="ABCDEFGHI";
+  var h='<div class="glass'+(ent?' ent':'')+'"><div class="q">Кодон '+(step+1)+' · '+CODON[step]+'</div><h2>'+esc(q.t)+'</h2><p class="hint">'+esc(q.h)+'</p><div class="opts'+(multi?' multi':'')+'" role="group">';
+  q.o.forEach(function(o,i){var on=multi?has(cur,o[0]):cur===o[0];h+='<button class="opt'+(on?' on':'')+'" data-v="'+o[0]+'" aria-pressed="'+on+'"><span class="k">'+(on?"✓":L[i])+'</span><span>'+esc(o[1])+'</span></button>'});
+  h+='</div>';
+  if(q.one)h+='<label class="small" for="nm">Назва твоєї справи (необов\'язково)</label><input type="text" id="nm" maxlength="40" value="'+esc(a.name||"")+'" placeholder="Наприклад: Студія «Затишок»">';
+  h+='<div class="nav"><button class="btn ghost" id="bk"'+(step===0?' style="visibility:hidden"':'')+'>← Назад</button><button class="btn" id="nx"'+((multi?(cur&&cur.length):cur)?'':' disabled')+'>'+(step===Q.length-1?'Розшифрувати ДНК':'Далі →')+'</button></div></div>';
+  view.innerHTML=h;
+  var nm=document.getElementById("nm");
+  [].forEach.call(view.querySelectorAll(".opt"),function(b){b.onclick=function(){
+    var v=b.getAttribute("data-v");
+    if(multi){var l=a[q.k]||[],i=l.indexOf(v);if(i>-1)l.splice(i,1);else if(l.length<q.max)l.push(v);a[q.k]=l;render()}
+    else{a[q.k]=v;if(q.one){render()}else{go(1)}}}});
+  document.getElementById("bk").onclick=function(){go(-1)};
+  document.getElementById("nx").onclick=function(){if(nm)a.name=nm.value.trim();go(1)};
+  if(nm)nm.oninput=function(){a.name=nm.value.trim()};
+}
+function go(d){step+=d;if(step<0){step=-1;start();return}if(step>=Q.length){done();return}render();window.scrollTo(0,0)}
+function done(){
+  step=Q.length;setProg();
+  var msgs=["Секвенування відповідей…","Шукаю ручну рутину…","Рахую, що можна автоматизувати…"];
+  view.innerHTML='<div class="load"><div class="dna-spin"></div><div class="lbar"><i id="lb"></i></div><p class="mut" id="lm">'+msgs[0]+'</p></div>';
+  var f=window.__fast;
+  if(!f){setTimeout(function(){var b=document.getElementById("lb");if(b)b.style.width="100%"},30);setTimeout(function(){var m=document.getElementById("lm");if(m)m.textContent=msgs[1]},750);setTimeout(function(){var m=document.getElementById("lm");if(m)m.textContent=msgs[2]},1500)}
+  setTimeout(result,f?0:2200);
+}
+function confetti(){if(window.__fast)return;var c=["#4df0b4","#f0a040","#ff5fa8","#ffcf6b"];for(var i=0;i<36;i++){var e=document.createElement("span");e.className="conf";e.style.left=Math.random()*100+"vw";e.style.background=c[i%4];e.style.animationDuration=(2+Math.random()*2)+"s";e.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(e);setTimeout(function(x){x.remove()}.bind(null,e),5000)}}
+function result(){
+  var r=compute(a),T=TYPES[r.type],hr=HRS[a.time]*5,nm=a.name?"«"+a.name+"»":"твоєї справи";
+  var ch=(a.ch||[]).map(function(x){return lbl(qOf("ch"),x)}).join(", ");
+  var tk=(a.tasks||[]).map(function(x){return CAND[x].n}).join("; ");
+  var ls=(a.loss||[]).map(function(x){return lbl(qOf("loss"),x)}).join("; ");
+  var st=[["⚡ Швидкість відповіді",Math.max(12,100-r.idx.leak*14),"#4df0b4"],["🧩 Порядок у даних",Math.max(12,100-r.idx.chaos*15),"#f0a040"],["🕒 Вільний час",Math.max(12,100-r.idx.cond*14),"#ff5fa8"]];
+  var rar={leak:"Рідкісний клас",chaos:"Епічний клас",cond:"Епічний клас",ok:"Легендарний клас"}[r.type];
+  var h='<span class="tag">Карта справи розблокована</span><h1>ДНК '+(a.name?'справи '+esc(nm):'твоєї справи')+'</h1>';
+  h+='<div class="hero"><div class="rar">'+rar+'</div><div class="ic">'+T.ic+'</div><h2>'+T.n+'</h2><p class="mut" style="margin:0">'+T.d+'</p><div class="stats">';
+  st.forEach(function(s){h+='<div class="stat"><span>'+s[0]+'</span><div class="bar"><i data-w="'+s[1]+'" style="background:'+s[2]+'"></i></div><em>'+s[1]+'</em></div>'});
+  h+='</div></div>';
+  h+='<div class="badges"><span>🏁 Прочитано 9 кодонів</span><span>🧬 Білок зібрано</span><span>🎯 '+r.top.length+' квести знайдено</span></div>';
+  h+='<div class="glass"><dl><dt>Сфера</dt><dd>'+esc(lbl(qOf("sector"),a.sector))+'</dd><dt>Команда й канали клієнтів</dt><dd>'+esc(lbl(qOf("team"),a.team))+'; '+esc(ch)+'</dd><dt>Ручні задачі</dt><dd>'+esc(tk)+'</dd><dt>Що їсть час</dt><dd>Рутина: '+esc(lbl(qOf("time"),a.time).toLowerCase())+' на день, це ≈ '+String(hr).replace(".",",")+' год на тиждень</dd><dt>Що їсть гроші</dt><dd>'+esc(ls)+'</dd></dl></div>';
+  h+='<h2 style="margin-top:24px">🎯 Топ-3 квести на автоматизацію</h2><div class="top3">';
+  r.top.forEach(function(x,i){var c=CAND[x];h+='<div class="quest"><div class="qh"><span class="n">'+(i+1)+'</span><b>'+esc(c.n)+'</b><span class="xp">'+(c.c==="проста"?"★☆ проста":"★★ середня")+'</span></div><p style="margin:0 0 6px">'+esc(c.d)+'</p><p class="small" style="margin:0">'+esc(why(x,a))+'</p></div>'});
+  h+='</div><p class="small">Частину рутини можна зняти, але точні цифри ми порахуємо на розборі твоєї справи.</p>';
+  h+='<div class="cta"><a class="btn" id="cta" href="'+BOT.replace("#dirs","&t="+r.type+"&k="+r.top.join("")+"#dirs")+'">⚔ Отримати безкоштовний розбір від For You</a><p class="small" style="margin-top:12px">Це безкоштовно. Відповіді з тесту ми не збираємо — далі передаються лише тип і три задачі, і тільки якщо ти сам натиснеш кнопку.</p></div>';
+  h+='<div class="nav" style="justify-content:center"><button class="btn ghost" id="again">↻ Пройти ще раз</button><button class="btn ghost" id="cp">Скопіювати результат</button></div>';
+  view.innerHTML=h;window.scrollTo(0,0);window.__r=r;
+  setTimeout(function(){[].forEach.call(view.querySelectorAll(".bar i"),function(b){b.style.width=b.getAttribute("data-w")+"%"})},60);confetti();
+  var txt="ДНК "+(a.name?"справи "+nm:"моєї справи")+": "+T.n+"\nТоп-3 для автоматизації: "+r.top.map(function(x){return CAND[x].n}).join("; ")+"\nРозібрати зі For You: "+BOT;
+  document.getElementById("again").onclick=function(){a={};step=-1;start()};
+  var cp=document.getElementById("cp");cp.onclick=function(){
+    function ok(){cp.textContent="Скопійовано ✓"}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fb);else fb();
+    function fb(){var t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}};
+}
+start();
+</script>
+</body>
+</html>

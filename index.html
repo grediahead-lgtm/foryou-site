@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For You by LOFJ — чат: автоматизація, AI і технології для твоєї справи</title>
+<meta name="description" content="Чат For You by LOFJ: обери напрям, розкажи про справу, отримай номер заявки, пройди діагностику з ШІ або склади «цифровий паспорт бізнесу». Усе, що вміє наш Telegram-бот, — тепер на сайті.">
+<style>
+:root{--bg:#26201c;--ink:255,190,110;--line:rgba(255,200,130,.36);--tx:#fffaf3;--mut:#ded1c2;--acc:#f0a040;--acc2:#ffd07a;--pk:#ff8a7a;--warn:#ffe0a0;--onacc:#24160a;--panel:rgba(44,37,32,.92);--card:rgba(66,55,47,.82);--field:#1f1a17;--bot:#3a312b;--me:#6b4a2a;--glow1:#8a552555;--glow2:#7a3f2444;--glow3:#6a543a33;--btn1:#655142;--btn2:#544336;--btntx:#fffaf3;--btnsh:#1f1712;--hov1:#ffd27a;--hov2:#f0a040;--hovtx:#24160a;--hovsh:#8a5a12;--halo1:#ffe2b8bb;--halo2:#f0a04055;--star:.18;--deep1:#5a402b;--deep2:#342720;--bubble2:#fff8ee;--bubedge:#e3cdb0;--h1a:#fff;--h1b:#ffd9a0;--grad2:#ffe0a3}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow:hidden;background:radial-gradient(900px 500px at 15% -10%,var(--glow1),transparent),radial-gradient(800px 500px at 100% 20%,var(--glow2),transparent),radial-gradient(700px 500px at 50% 110%,var(--glow3),transparent),var(--bg)}
+a{color:var(--acc2)}
+.app{position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:640px;margin:0 auto;background:transparent;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+@media(max-width:640px){.app{border:0}}
+/* шапка */
+.top{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
+.ava{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 15px ui-monospace,Menlo,monospace;color:var(--onacc);background:linear-gradient(135deg,var(--acc2),var(--acc))}
+.who{min-width:0;flex:1}
+.who b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{display:block;font-size:12.5px;color:var(--acc2)}
+.who span.ty{color:var(--mut)}
+.mbtn{flex:none;background:rgba(var(--ink),.14);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:9px 13px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.mbtn:hover{border-color:var(--acc2)}
+/* повідомлення */
+.msgs{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px 12px 8px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;overscroll-behavior:contain}
+.sys{align-self:center;max-width:94%;text-align:center;font-size:12.5px;color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:12px;padding:6px 12px;margin-bottom:6px}
+.row{display:flex;flex-direction:column;max-width:100%;animation:in .25s}
+.row.b{align-items:flex-start}.row.u{align-items:flex-end}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.bub{max-width:min(86%,520px);padding:9px 13px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.row.b .bub{background:var(--bot);border:1px solid var(--line);border-bottom-left-radius:5px}
+.row.u .bub{background:var(--me);border:1px solid color-mix(in srgb,var(--acc2) 30%,transparent);border-bottom-right-radius:5px}
+.bub b{color:var(--tx)}.bub i{color:var(--mut)}
+.bub code{font:800 20px ui-monospace,Menlo,monospace;color:var(--acc2);letter-spacing:1.5px}
+.bub.card{max-width:min(96%,560px);white-space:normal;border-color:color-mix(in srgb,var(--acc2) 45%,transparent);box-shadow:0 0 50px -26px var(--acc2)}
+.typ{display:inline-flex;gap:4px;padding:5px 2px}.typ i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:tp 1s infinite}
+.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{opacity:.25;transform:translateY(-3px)}}
+.tl{color:var(--mut);font-style:italic}
+/* inline-кнопки під повідомленням бота */
+.kb{display:flex;flex-direction:column;gap:5px;margin-top:5px;width:min(86%,520px)}
+.kb .r{display:flex;gap:5px}
+.kb button,.kb a{flex:1;min-width:0;display:block;text-align:center;text-decoration:none;cursor:pointer;color:var(--tx);background:rgba(var(--ink),.2);border:1px solid var(--line);border-radius:12px;padding:10px 10px;font:600 15px/1.25 inherit;font-family:inherit;overflow-wrap:anywhere}
+.kb button:hover,.kb a:hover{background:rgba(var(--ink),.32);border-color:var(--acc2)}
+.kb button:focus-visible,.kb a:focus-visible,.mbtn:focus-visible,textarea:focus-visible,.send:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.kb .dead{opacity:.55;cursor:default;border-color:var(--acc2)}
+.kb .dead:hover{background:rgba(var(--ink),.2);border-color:var(--acc2)}
+/* карточка ДНК */
+.card .qn{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:1.5px;color:var(--acc2);text-transform:uppercase}
+.dtype{display:flex;gap:10px;align-items:center;margin:6px 0 4px}
+.dtype span{font-size:34px;line-height:1}
+.dtype h2{font-size:21px;margin:0;line-height:1.2}
+.small{font-size:13.5px;color:var(--mut)}
+.kd{color:var(--mut);margin:6px 0 2px;font-size:15px}
+.card h3{font:700 11.5px ui-monospace,Menlo,monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc2);margin:16px 0 8px}
+.bn{display:grid;gap:8px}
+.bn div{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:12px;padding:8px 11px;background:var(--field)}
+.bn div.high{border-left-color:var(--pk)}.bn div.low{border-left-color:var(--acc)}
+.card .sum{margin:8px 0 12px;font-size:16px}
+.bn b{display:block}.bn small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.bn em{display:block;font-style:normal;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.au{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:a}
+.au li{counter-increment:a;border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 46px;position:relative;background:rgba(var(--ink),.08)}
+.au li:before{content:counter(a);position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:800 14px ui-monospace,Menlo,monospace;color:var(--onacc);background:linear-gradient(90deg,var(--acc2),var(--grad2))}
+.au b{display:block}.au p{margin:3px 0 5px;color:var(--mut);font-size:14.5px}
+.au .gain{display:inline-block;font-size:13.5px;color:var(--acc2);background:color-mix(in srgb,var(--acc2) 10%,transparent);border-radius:8px;padding:2px 8px}
+/* поле вводу */
+.comp{flex:none;border-top:1px solid var(--line);background:var(--panel);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.cin{display:flex;gap:8px;align-items:flex-end}
+.cin textarea{flex:1;min-width:0;min-height:44px;max-height:140px;resize:none;font:16px/1.4 inherit;font-family:inherit;color:var(--tx);background:var(--field);border:1px solid var(--line);border-radius:22px;padding:10px 15px}
+.cin textarea:disabled{opacity:.55}
+.send{flex:none;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;font-size:19px;color:var(--onacc);background:linear-gradient(135deg,var(--acc2),var(--grad2))}
+.send:disabled{opacity:.4;cursor:default}
+.err{color:var(--pk);font-size:13.5px;min-height:0;padding:0 6px}
+.err:not(:empty){padding-top:6px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.msgs{scroll-behavior:auto}}
+/* ===== Персонаж збоку: на екрані лише поточне питання ===== */
+.app{max-width:980px}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column}
+.hero{flex:none;display:flex;flex-direction:column;align-items:center;padding:8px 0 0}
+.fig{position:relative;transform-origin:50% 96%;animation:breathe 3.8s ease-in-out infinite}
+.hero span{font-size:12.5px;color:var(--mut)}
+.row.old{display:none}
+.msgs{justify-content:safe center;align-items:stretch}
+.sys{margin-bottom:auto}
+.row.b .bub:not(.card){background:#fff;color:#241a16;border-color:#fff;border-radius:18px;font-size:16.5px;max-width:min(96%,520px)}
+.row.b .bub:not(.card) b{color:#241a16}
+.row.b .bub:not(.card) i{color:#6d5c52}
+.row.b .bub:not(.card) code{color:#9c3519}
+.row.b .typ i{background:#6d5c52}
+.kb{width:min(96%,520px)}
+.hero[data-mood=happy] .fig{animation:jump .6s ease-in-out 3}
+.hero[data-mood=think] .fig{animation:think 2.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.004,1.014) rotate(.5deg)}}
+@keyframes think{50%{transform:rotate(-1.4deg) scale(1,1.008)}}
+@keyframes jump{50%{transform:translateY(-16px) rotate(-4deg)}}
+@media(min-width:760px){
+.stage{flex-direction:row}
+.hero{width:340px;justify-content:center;padding:0 0 4vh}
+.msgs{flex:1;padding:18px 24px 18px 8px}
+}
+/* ===== Оздоблення сцени ===== */
+body{background:radial-gradient(1100px 700px at 20% 110%,var(--glow1),transparent 70%),radial-gradient(900px 600px at 90% -10%,var(--glow2),transparent 70%),var(--bg)}
+.app{background:transparent;border-color:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--star);background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 110px 90px,#bcd0ff,transparent),radial-gradient(1.5px 1.5px at 190px 160px,#ffe3a6,transparent),radial-gradient(1px 1px at 70px 200px,#fff,transparent);background-size:230px 230px;animation:twinkle 5s ease-in-out infinite}
+.app{z-index:1}
+.top,.comp{background:var(--panel)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(330px,90%);aspect-ratio:1;transform:translate(-50%,-52%);border-radius:50%;background:radial-gradient(circle,var(--halo1),var(--halo2) 45%,transparent 70%);animation:halo 4s ease-in-out infinite}
+.hero span{margin-top:8px;padding:5px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--tx);font-weight:600}
+.row.b .bub:not(.card){position:relative;background:linear-gradient(180deg,#fff,var(--bubble2));box-shadow:0 18px 40px -18px #000c,inset 0 -3px 0 var(--bubedge);padding:16px 20px;border-radius:24px;border:0}
+.row.old+.row.b .bub:not(.card)::before,.sys+.row.b .bub:not(.card)::before{content:"";position:absolute;top:-10px;left:50%;width:22px;height:22px;background:#fff;transform:rotate(45deg);border-radius:5px}
+.row.b{align-items:center}
+.row.b .bub.card{border-radius:22px}
+.kb{width:min(100%,520px);gap:9px;margin-top:10px}
+.kb button,.kb a{color:var(--btntx);background:linear-gradient(180deg,var(--btn1),var(--btn2));border:1px solid var(--line);border-radius:99px;padding:13px 16px;box-shadow:0 5px 0 var(--btnsh),0 12px 22px -12px #000;transition:transform .12s,box-shadow .12s,background .12s}
+.kb button:hover,.kb a:hover{background:linear-gradient(180deg,var(--hov1),var(--hov2));color:var(--hovtx);border-color:#fff3;transform:translateY(-2px);box-shadow:0 7px 0 var(--hovsh),0 16px 26px -12px #000}
+.kb button:active,.kb a:active{transform:translateY(4px);box-shadow:0 1px 0 var(--btnsh)}
+.kb .r{gap:9px}
+.row:not(.old) .kb .r{animation:pop .35s both}
+.kb .r:nth-child(2){animation-delay:.06s!important}.kb .r:nth-child(3){animation-delay:.12s!important}.kb .r:nth-child(4){animation-delay:.18s!important}.kb .r:nth-child(5){animation-delay:.24s!important}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}}
+@keyframes halo{50%{opacity:.65;transform:translate(-50%,-52%) scale(1.08)}}
+@keyframes twinkle{50%{opacity:calc(var(--star)/2)}}
+@media(min-width:760px){
+.row.old+.row.b .bub:not(.card)::before,.sys+.row.b .bub:not(.card)::before{top:46px;left:-9px}
+.row.b .bub:not(.card){font-size:18px}
+}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+/* читабельність */
+.bub{line-height:1.55}
+.row.b .bub:not(.card){font-size:17px;line-height:1.6;padding:18px 22px}
+.kb button,.kb a{font-size:16.5px;line-height:1.35;padding:14px 18px}
+.sys{font-size:13.5px}
+.who span,.hero span{font-size:13.5px}
+.cin textarea::placeholder{color:var(--mut)}
+.au p,.bn small{font-size:15.5px;line-height:1.5}
+@media(min-width:760px){.row.b .bub:not(.card){font-size:18.5px}}
+
+/* ===== Ядро-трансформер (19.12): частинки; думає — незвичні форми, відповідає — знайомі знаки ===== */
+.core{display:block;width:clamp(150px,27dvh,240px);aspect-ratio:1}
+.hero .fig,.hero[data-mood] .fig{animation:none!important}
+@media(min-width:760px){.core{width:min(56dvh,360px)}}
+
+/* ===== Заставка ===== */
+.intro{position:fixed;inset:0;z-index:50;background:#0d0906;display:grid;place-items:center;transition:opacity .6s}
+.intro.out{opacity:0;pointer-events:none}
+.intro video{width:100%;height:100%;object-fit:cover}
+.intro .ib{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));padding:10px 18px;border-radius:99px;border:1px solid #ffd07a88;background:#1d140cb3;color:#fff6e6;font:600 15px system-ui,sans-serif;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}
+.intro .ib:hover{background:#ffd07a;color:#24160a}
+.intro .skip{right:22px}.intro .snd{left:22px}
+.intro.tap video{cursor:pointer}
+/* телефон: відео по ширині; зверху — золоте світло, знизу — блакитне небо, краї відео м'яко розчиняються в кольорі */
+@media(max-aspect-ratio:1/1){
+.intro{background:linear-gradient(180deg,#f3b65a 0%,#f8cf86 22%,#fbe3b4 40%,#e9e4d6 50%,#bcd3e6 60%,#8fb6d8 78%,#5f8fbf 100%)}
+.intro video{width:100%;height:auto;object-fit:contain;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.intro .ib{background:#ffffff8c;color:#3a2410;border-color:#ffffffb3}
+}
+
+/* ===== Репліки провідника: темне «скло» з тонкою золотою кромкою (19.12, замість білих бульбашок) ===== */
+.row.b .bub:not(.card){background:linear-gradient(160deg,rgba(255,236,205,.10),rgba(255,214,150,.04));color:#fbf3e6;
+  border:1px solid rgba(255,208,122,.28);border-radius:20px;box-shadow:0 20px 50px -24px #000d,inset 0 1px 0 rgba(255,240,210,.14);
+  backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);letter-spacing:.005em}
+.row.b .bub:not(.card) b{color:#ffe2ae;font-weight:600}
+.row.b .bub:not(.card) i{color:#cdb99d}
+.row.b .bub:not(.card) code{color:#ffd07a}
+.row.b .typ i{background:#ffd07a}
+.row.old+.row.b .bub:not(.card)::before,.sys+.row.b .bub:not(.card)::before{display:none}
+.row.u .bub{background:linear-gradient(160deg,#c98a3a,#9a5f22);color:#fffaf2;border:0;box-shadow:0 14px 30px -18px #000c}
+.kb button,.kb a{background:rgba(255,236,205,.06);color:#fbf3e6;border:1px solid rgba(255,208,122,.35);box-shadow:none;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-weight:500}
+.kb button:hover,.kb a:hover{background:linear-gradient(180deg,#ffd27a,#f0a040);color:#24160a;border-color:transparent;transform:translateY(-1px);box-shadow:0 10px 24px -12px #f0a040}
+.kb button:active,.kb a:active{transform:translateY(1px);box-shadow:none}
+</style>
+</head>
+<body>
+<!-- Заставка «Вхід у For You» (19.12): щоразу, без звуку; «Пропустити» і «Звук» -->
+<div class="intro" id="intro" hidden>
+  <video id="introV" src="assets/intro.mp4" poster="assets/intro-poster.jpg" muted playsinline preload="auto"></video>
+  <button type="button" class="ib snd" id="introS" aria-label="Увімкнути звук">🔈 Звук</button>
+  <button type="button" class="ib skip" id="introX">Пропустити ›</button>
+</div>
+<script>
+(function(){
+  var box=document.getElementById("intro"),v=document.getElementById("introV");
+  /* показуємо щоразу при відкритті For You (рішення 19.12) */
+  if(/[?&]nointro\b/.test(location.search)){box.remove();return}
+  box.hidden=false;
+  function close(){
+    if(box.classList.contains("out"))return;
+    box.classList.add("out");v.pause();setTimeout(function(){box.remove()},700);
+    var i=document.getElementById("inp");if(i&&!i.disabled)i.focus();
+  }
+  v.addEventListener("ended",close);
+  v.addEventListener("error",close);
+  document.getElementById("introX").onclick=close;
+  document.getElementById("introS").onclick=function(){v.muted=!v.muted;this.textContent=v.muted?"🔈 Звук":"🔊 Звук";if(v.paused)v.play().catch(function(){})};
+  var p=v.play();if(p&&p.catch)p.catch(function(){/* автозапуск заборонено — показуємо постер, клієнт натисне сам */box.classList.add("tap")});
+  box.addEventListener("click",function(e){if(e.target===v&&v.paused)v.play().catch(function(){})});
+  setTimeout(function(){if(v.paused&&!v.currentTime)close()},8000); /* відео не завантажилось — не тримаємо людину */
+})();
+</script>
+<div class="app">
+  <header class="top">
+    <div class="ava" aria-hidden="true">FY</div>
+    <div class="who"><b>For You by LOFJ</b><span id="status">ШІ-помічник · онлайн</span></div>
+    <button class="mbtn" id="menu-top" type="button">☰ Меню</button>
+  </header>
+  <div class="stage">
+  <div class="hero" id="hero" data-mood="idle" aria-hidden="true">
+  <div class="fig"><canvas class="core" id="fai" aria-hidden="true"></canvas></div>
+  <span>For You · провідник</span>
+</div>
+  <main class="msgs" id="msgs" aria-live="polite"></main>
+  </div>
+  <div class="comp">
+    <div class="cin">
+      <textarea id="inp" rows="1" maxlength="1500" placeholder="Обери кнопку вище" aria-label="Повідомлення" disabled></textarea>
+      <button class="send" id="send" type="button" aria-label="Надіслати" disabled>➤</button>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+  </div>
+</div>
+<script>
+/* ===== Налаштування =====
+   FORYOU_API порожній → демо-режим (заготовлені відповіді, «база» у браузері). Після деплою копії функції
+   (site/bot-base/supabase/functions/foryou-bot) сюди ставиться її URL: https://<project>.supabase.co/functions/v1/foryou-bot */
+window.FORYOU_API = window.FORYOU_API || "";
+
+/* ===== Тексти бота (з копії функції: WELCOME, DIRECTIONS, QUESTIONS_BY_DIR, CONTACT_Q, ABOUT, GIFT_TEXT, DIAG_*) ===== */
+var WELCOME="Вітаємо у For You.\nКожна справа має свій ритм, задачі й точки зростання. Ми допомагаємо зібрати Цифровий паспорт бізнесу — щоб побачити реальні можливості, спростити процеси та підібрати точні рішення з AI й автоматизації.\n\nРозкажіть про свою справу або ідею у живому діалозі. Ми уважно розберемося й підготуємо основу під ваші цілі.\n\nЗ чого почнемо?";
+var DIRECTIONS=[{id:"automate",label:"Автоматизувати бізнес"},{id:"develop",label:"Розвинути проєкт або ідею"},{id:"solve",label:"Знайти рішення для конкретної задачі"}];
+var QBD={
+ automate:["Чим займається твій бізнес і в якій сфері?","Які завдання ти або команда робите вручну щодня чи щотижня?","Що зараз забирає найбільше часу або грошей?"],
+ develop:["Яка в тебе ідея або проєкт? Опиши кількома реченнями.","На якому етапі зараз: задум, перші кроки чи вже працює?","Що найбільше заважає рухатися далі?"],
+ solve:["Яку задачу потрібно вирішити?","Як це робиться зараз і що вже пробував змінити?","Який результат буде для тебе ідеальним?"],
+ dna:["Чим займається твоя справа? Одне-два речення.","Яку із трьох задач хочеш вирішити першою — і що ще заважає?"]
+};
+var CONTACT_Q="Як до тебе звертатися і як з тобою зв'язатися?\nНапиши ім'я та телефон або свій Telegram.";
+var ABOUT="For You by LOFJ — це технології, AI та автоматизація для людей і бізнесу. Ти приходиш зі своєю ціллю, а ми допомагаємо втілити її в систему, яка працює.";
+var GIFT_TEXT="🎁 Ти серед перших трьох, кому випала можливість отримати подарунок: діагностику For You безкоштовно.";
+var DIAG_BTN="🔎 Пройти діагностику";
+var DIAG_INTRO="Усе починається з бачення. Ці кілька хвилин — час, який ти інвестуєш у себе і свою справу.\n\n• <b>Бачимо, де ти зараз</b> — щоб потім чесно показати, що змінилося.\n• <b>Рахуємо чесно</b> — скільки коштує рішення, скільки зусиль воно потребує і що може принести.\n• <b>Беремо тільки головне</b> — лише ті показники, які важливі саме для твоєї задачі.\n\nВідповідай чесно і своїми словами — тут немає правильних чи неправильних відповідей.";
+var DIAG_PAID_TEXT="Вартість визначається індивідуально — залежно від складності задачі та результатів діагностики.";
+var DIAG_THANKS="Дякуємо, що приділив цей час собі. Наступний крок — пропозиція, побудована на твоїх відповідях.";
+var DIAG_NEXT_ON_ERROR="Дякую! Переходимо до наступного питання.";
+var DIAG_Q=[
+ {title:"ЩО Я ХОЧУ ПРОДАВАТИ?",text:"Опиши продукт/послугу своїми словами. Що це? Для кого? Якщо не знаєш точно — опиши 2–3 варіанти."},
+ {title:"КОМУ Я ХОЧУ ПРОДАВАТИ?",text:"Хто твій ідеальний клієнт? Вік, стать, дохід, звички. Якщо не впевнений — опиши, кого ти НЕ хочеш бачити клієнтом."},
+ {title:"ДЕ ГЕОГРАФІЧНО?",text:"Країна, місто. Онлайн чи офлайн? Чи є обмеження?"},
+ {title:"ЧОМУ САМЕ ЦЕ?",text:"Що тебе мотивує? Експертиза, пристрасть, гроші? Який твій особистий досвід у цій темі?"},
+ {title:"СКІЛЬКИ ХОЧЕШ ЗАРОБЛЯТИ?",text:"Цільовий дохід на місяць. Чи готовий інвестувати на старті? Скільки часу можеш виділити?"}
+];
+var TYPES={leak:["💬","Заявки, що тікають","Клієнти пишуть, а відповідь приходить із запізненням. Саме тут найшвидше можна повернути гроші, які зараз не доходять до тебе."],chaos:["🧩","Хаос у даних","Інформація розкидана по чатах і таблицях, тому важко побачити, що працює. Порядок у даних дає ясність і в грошах."],cond:["🎛️","Ручний диригент","Ти тримаєш усе на собі, і рутина з'їдає час, який можна віддати розвитку. Передай повторювані кроки системі."],ok:["🌱","Налагоджена система","База вже міцна. Автоматизація тут про зростання: що масштабувати й де додати швидкості."]};
+var TASKN={A:"Автовідповіді на типові питання",B:"Прийом заявок і записів",C:"Нагадування й повторні продажі",D:"Рахунки, документи, оплати",E:"Облік клієнтів і замовлень",F:"Звіти й цифри",G:"Контент і публікації",H:"Пошук і відбір нових клієнтів",I:"Координація команди й контроль"};
+/* 5 запитань (Віталік 16.12) — головний шлях клієнта; тексти запитань у DIAG_Q */
+var HELLO="Вітаємо у For You.\nКожна справа має свій ритм, задачі й точки зростання. Ми допомагаємо зібрати Цифровий паспорт бізнесу — щоб побачити реальні можливості, спростити процеси та підібрати точні рішення з AI й автоматизації.\n\nРозкажіть про свою справу або ідею у живому діалозі. Ми уважно розберемося й підготуємо основу під ваші цілі.\n\n⏱ Це займе близько 30 хвилин: 5 питань і кілька уточнень.\n\nПочнемо?";
+var V_LABEL=["Що продаєш","Кому","Де","Чому саме це","Скільки хочеш заробляти"];
+
+/* ===== Допоміжне ===== */
+var $=function(id){return document.getElementById(id)};
+function uuid(){return (crypto.randomUUID&&crypto.randomUUID())||("x"+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,32)}
+var MEM={};/* запасний варіант, якщо браузер забороняє localStorage (data:-адреси) */
+var LS={get:function(k,d){try{var v=localStorage.getItem("fy_"+k);return v===null?d:JSON.parse(v)}catch(e){return k in MEM?JSON.parse(MEM[k]):d}},set:function(k,v){MEM[k]=JSON.stringify(v);try{localStorage.setItem("fy_"+k,JSON.stringify(v))}catch(e){}}};
+var sid=LS.get("sid",null);if(!sid){sid=uuid();LS.set("sid",sid)}
+var qs=new URLSearchParams(location.search);
+var SOURCE=(qs.get("src")==="dna")?"dna":"web";
+var DNA_TYPE=(qs.get("t")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,16);if(!TYPES[DNA_TYPE])DNA_TYPE="";
+var DNA_TASKS=(qs.get("k")||"").replace(/[^A-I]/g,"").slice(0,3);
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+/* у текстах дозволені лише <b>, <i>, <code> — як HTML у боті */
+function lite(s){return esc(s).replace(/&lt;(\/?)(b|i|code)&gt;/g,"<$1$2>")}
+function plain(s){return String(s).replace(/<\/?(b|i|code)>/g,"")}
+function validContact(c){return /^\+?[\d\s\-()]{9,}$/.test(c)||/^@[A-Za-z0-9_]{5,32}$/.test(c)||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)}
+/* одне повідомлення «ім'я + контакт» → {name, contact} (як у боті: контакт вишукується в тексті) */
+function parseContact(t){
+  var m,c="";
+  if((m=t.match(/\+?\d[\d\s\-()]{7,}\d/)))c=m[0].trim();
+  else if((m=t.match(/[^\s@]+@[^\s@]+\.[^\s@]+/)))c=m[0];
+  else if((m=t.match(/@[A-Za-z0-9_]{5,32}/)))c=m[0];
+  if(!c||!validContact(c))return null;
+  var name=t.replace(c,"").replace(/(^|\s)(тел\.?|телефон|tel\.?|tg|telegram|телеграм|email|e-mail|пошта)\s*[:\-]?/gi," ").replace(/[,;:|\-–—]+/g," ").replace(/\s+/g," ").trim().slice(0,100);
+  return {name:name,contact:c};
+}
+
+/* ===== API (реальний або демо) ===== */
+function api(body){
+  body.sid=sid;
+  if(!window.FORYOU_API)return mockApi(body);
+  return fetch(window.FORYOU_API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)})
+    .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);if(j.tg_warn)tgWarn(j.tg_warn);return j})});
+}
+/* тестовий режим: Telegram не доставив повідомлення команді — показуємо, а не ховаємо */
+function tgWarn(list){var n=document.createElement("div");n.className="sys";n.textContent="⚠️ Тест: повідомлення команді в Telegram не дійшло — "+list.join("; ")+". Дані збережені, але перевір налаштування каналу в адмінці.";$("msgs").appendChild(n)}
+function delay(ms,v){return new Promise(function(r){setTimeout(function(){r(v)},ms)})}
+var DIAG_FU=[
+ ["Можеш навести конкретний приклад такого клієнта чи замовлення?","А що в цьому для тебе найважливіше — гроші, свобода чи сам процес?"],
+ ["Де ці люди зараз тебе знаходять і що їх зазвичай зупиняє?","А якого клієнта ти точно не хочеш — що в ньому не так?"],
+ ["Працюєш тільки локально чи готовий до інших міст?","Чи є щось, що обмежує — мова, доставка, ліцензії?"],
+ ["Який у тебе досвід у цій темі — скільки років і з чим стикався?","Що тебе тут тримає, коли стає важко?"],
+ ["Скільки часу на тиждень реально можеш приділити?","Яку суму готовий вкласти на старті, навіть приблизно?"]
+];
+function mockApi(b){
+  var a=b.action;
+  if(a==="vq")return delay(600+Math.random()*400,mockV(b.q,b.answers));
+  if(a==="vq_finish")return delay(1400,{card:mockCard(b.items),card_id:Date.now()});
+  if(a==="pq")return delay(700+Math.random()*400,mockPQ(b));
+  if(a==="pq_next")return delay(1800,mockPNext(b));
+  if(a==="pq_finish")return delay(2200,{card:mockPassport(b.prev),card_id:Date.now(),free:3});
+  if(a==="card_status")return delay(500,{download:LS.get("dl_demo",false),deep:LS.get("deep_demo","wait")});
+  if(a==="ask"){var used=LS.get("asked",0)+1;LS.set("asked",used);return delay(1200,{answer:MOCK_ASK[b.kind],left:Math.max(0,3-used)})}
+  if(a==="finish"||a==="submit"){
+    var db=LS.get("mock",{n:0,leads:{}});db.n++;var id=db.n;
+    db.leads[id]={action:a,dir:b.direction,answers:b.answers,name:b.name,contact:b.contact,source:SOURCE,dna:b.dna_type};LS.set("mock",db);
+    return delay(500,{ok:true,lead_id:id,code:"FY-"+String(id).padStart(4,"0"),gift:id<=3});
+  }
+  if(a==="diag"){
+    var q=b.q,t=b.turns||[];
+    if(!t.length)return delay(500,{ask:DIAG_Q[q].text});
+    var fu=t.filter(function(m){return m.role==="ai"}).length-1;
+    return delay(800,fu>=2?{done:true,closed:"ai"}:{reply:DIAG_FU[q][fu]});
+  }
+  return delay(250,{ok:true});
+}
+if(!window.FORYOU_API){var sys=document.createElement("div");sys.className="sys";sys.textContent="Демо-режим: ШІ ще не підключено — відповіді заготовлені, дані лишаються тільки в цьому браузері.";$("msgs").appendChild(sys)}
+
+/* ===== Демо-«аналітик»: без ШІ, тільки зі слів клієнта, без вигаданих цифр (поки FORYOU_API порожній) ===== */
+var DUNNO=/не знаю|хз(?![а-яіїє])|не впевнен|не визначи|поки не|важко сказати/i;
+var MONEY_TIME=/год|часу|вклас|вклад|інвест|бюджет|старт/i;
+function clip(t,n){t=String(t).replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n-1)+"…":t}
+function words(t){return t.trim().split(/\s+/).length}
+/* коротке «не знаю» не цитуємо, якщо після уточнення є справжня відповідь */
+function said(a){var r=a.filter(function(x){return !(DUNNO.test(x)&&words(x)<=3)});return (r.length?r:a).join(". ")}
+/* уточнення — не більше одного на запитання; null = відповідь достатня */
+function vClarify(q,t){
+  if(DUNNO.test(t))return "Це нормально. Спробуй з іншого боку: "+DIAG_FU[q][1];
+  var seen="Почув: «"+clip(t,90)+"». ";
+  if(q===4){
+    if(!/\d/.test(t))return seen+"Назви хоча б приблизну суму доходу на місяць.";
+    if(!MONEY_TIME.test(t))return seen+"А скільки часу на тиждень і грошей на старті можеш виділити?";
+    return null;
+  }
+  if(q===2)return words(t)<4&&!/онлайн|офлайн|інтернет|локальн/i.test(t)?seen+"Це онлайн, офлайн чи обидва варіанти?":null;
+  return words(t)<4||t.length<20?seen+DIAG_FU[q][0]:null;
+}
+/* «дзеркало»: 2 речення + чого ще бракує (gap) */
+function vMirror(q,answers){
+  var t=said(answers),first="Зрозумів: «"+clip(t,90)+"». ",second="",gap="";
+  if(answers.every(function(x){return DUNNO.test(x)}))return {mirror:"Поки що це відкрите питання — і це теж корисно бачити.",gap:V_LABEL[q]+": ще не визначено"};
+  if(q===0){
+    if(/(^|\s)(або|чи)(\s|$)/i.test(t)){second="Бачу кілька варіантів — для старту варто обрати один і перевірити його на клієнтах.";gap="Кілька варіантів продукту, головний ще не обрано"}
+    else second="Далі важливо, щоб клієнт так само швидко зрозумів, навіщо це йому.";
+  }else if(q===1){
+    if(/(^|\s)(всім|усім|всі|усі|кожен|кожному|будь-хто)(?![а-яіїє])/i.test(t)){second="«Всім» — це поки нікому конкретно: тексти й реклама не матимуть адресата.";gap="Аудиторія занадто широка"}
+    else second="Є кому адресувати пропозицію; далі варто перевірити, де ці люди тебе побачать.";
+  }else if(q===2){
+    second=/онлайн|інтернет/i.test(t)?"Онлайн не прив'язує до місця, зате увагу клієнта доведеться здобувати серед багатьох.":"Коли є прив'язка до місця, перші клієнти найчастіше поруч — з них і варто почати.";
+  }else if(q===3){
+    if(/рок|років|досвід|працюва|працюю|вмію/i.test(t))second="Досвід — твоя перевага, і його варто прямо показувати клієнту.";
+    else if(/грош|зароб|дохід|прибут/i.test(t)){second="Гроші — чесна мотивація, але коли буде важко, знадобиться ще й досвід чи інтерес до теми.";gap="Мотивація поки тільки грошова, особистий досвід не названо"}
+    else second="Інтерес є; варто ще чесно назвати, що ти вже вмієш у цій темі.";
+  }else{
+    if(!/\d/.test(t)){second="Без суми важко порахувати, скільки клієнтів потрібно.";gap="Не названо цільовий дохід"}
+    else{second="Мета є — від неї можна рахувати, скільки клієнтів і з яким чеком потрібно.";if(!MONEY_TIME.test(t))gap="Не названо час і вкладення на старті"}
+  }
+  return {mirror:first+second,gap:gap};
+}
+function mockV(q,answers){
+  var c=answers.length<2&&vClarify(q,answers[0]);
+  return c?{ask:c}:vMirror(q,answers);
+}
+/* демо нового паспорта: лише слова клієнта, нічого не вигадуємо (справжні відповіді — після підключення ШІ) */
+function userTexts(turns){return (turns||[]).filter(function(m){return m.role==="user"}).map(function(m){return m.text})}
+function mockPQ(b){
+  var t=userTexts(b.turns),fu=(b.turns||[]).filter(function(m){return m.role==="ai"}).length;
+  if(fu===0){var c=vClarify(b.q,t[0]);return {ask:c||DIAG_FU[b.q][0]}}
+  if(fu===1&&words(t.join(" "))<25)return {ask:DIAG_FU[b.q][1]};
+  return {done:true};
+}
+function mockPNext(b){
+  var t=userTexts(b.turns),m=vMirror(b.q,t),n=b.q+1;
+  var next=n<DIAG_Q.length?"Ти розповів: «"+clip(said(t),70)+"». "+DIAG_Q[n].text:"";
+  return {mirror:m.mirror,note:clip(said(t),220),gap:m.gap,next:next,clarify:""};
+}
+function mockPassport(prev){
+  var secs=prev.map(function(x,i){return {title:V_LABEL[i],text:(x.note||clip(said(userTexts(x.turns)),220))+(x.fix?" (поправка: "+clip(x.fix,120)+")":"")}});
+  var gaps=S.v.items.map(function(x){return x.gap}).filter(Boolean);
+  return {kind:"passport",summary:"Демо-паспорт зібрано з твоїх слів. Коли підключимо ШІ, тут буде суть твоєї справи в 2–3 реченнях.",
+    sections:secs,growth:["Точки росту з'являться після підключення ШІ: їх знаходить Claude за твоїми відповідями."],gaps:gaps.length?gaps:["Явних прогалин у відповідях не видно."]};
+}
+var MOCK_ASK={
+  money:"Демо-режим: тут Claude відповість, як твоя справа може заробляти (2–3 моделі), і що можна порахувати вже зараз з твоїх цифр, а чого — ні. Ринкових цифр не вигадує.",
+  skeptic:"Демо-режим: тут скептик назве 3–5 найсильніших заперечень до твого задуму і що з паспорта їх знімає або що треба перевірити.",
+  own:"Демо-режим: тут буде відповідь на твоє питання тільки за твоїм паспортом. Якщо відповіді в паспорті немає — так і скаже."
+};
+function mockCard(items){
+  return {kind:"v5",items:items.map(function(x,i){return {label:V_LABEL[i],element:clip(said(x.answers),220),mirror:x.mirror}}),
+    weak:items.map(function(x){return x.gap}).filter(Boolean)};
+}
+
+/* ===== Стан чату ===== */
+function fresh(){return {log:[],n:0,mode:"menu",dir:null,qi:0,a:{},name:"",contact:"",lead:null,diag:null,v:freshV()}}
+function freshV(){return {turns:[],items:[],card:null,card_id:null}}
+/* ST_VER: при зміні сценарію старі розмови з браузера не підтягуємо (інакше видно старе привітання) */
+var ST_VER=3;
+var S=LS.get("st",null);if(!S||!S.log||!S.v||S.ver!==ST_VER){S=fresh();S.ver=ST_VER}
+function save(){LS.set("st",S)}
+var box=$("msgs"),inp=$("inp"),sendB=$("send");
+
+/* ===== Малювання ===== */
+/* вниз, але довгу репліку бота показуємо з її початку */
+function toEnd(){var l=box.lastElementChild,y=box.scrollHeight;
+  if(l&&l.classList.contains("b"))y=Math.min(y,l.offsetTop-box.offsetTop-14);
+  box.scrollTop=y}
+function kbEl(m){
+  var wrap=document.createElement("div");wrap.className="kb";
+  m.kb.forEach(function(row){
+    var r=document.createElement("div");r.className="r";
+    row.forEach(function(x){
+      var e;
+      if(x.url){e=document.createElement("a");e.href=x.url;e.textContent=x.t}
+      else{e=document.createElement("button");e.type="button";e.textContent=x.t;
+        if(m.pick){e.className="dead";e.disabled=true}
+        else e.onclick=function(){press(m,x)}}
+      r.appendChild(e);
+    });
+    wrap.appendChild(r);
+  });
+  return wrap;
+}
+function renderMsg(m){
+  var row=document.createElement("div");row.className="row "+m.w;row.id="m"+m.id;
+  var bub=document.createElement("div");bub.className="bub";
+  if(m.card){bub.className+=" card";bub.appendChild(cardEl(m.card))}else bub.innerHTML=lite(m.t);
+  row.appendChild(bub);
+  if(m.kb&&m.kb.length){
+    var kb=m.kb;
+    if(m.pick){kb=[];m.kb.forEach(function(r){r.forEach(function(x){if(x.d===m.pick)kb.push([x])})})}
+    if(kb.length){var mm={kb:kb,pick:m.pick};row.appendChild(kbEl(mm))}
+  }
+  return row;
+}
+function refresh(m){var old=$("m"+m.id);if(old)old.replaceWith(renderMsg(m))}
+function cardEl(k){
+  var d=document.createElement("div");
+  if(k.kind==="passport"){/* новий паспорт: суть, розділи, точки росту, що уточнити (усе — текстом, без HTML) */
+    d.innerHTML='<div class="qn">Твій цифровий паспорт бізнесу</div><p class="sum"></p><div class="bn"></div><h3>Де твої точки росту</h3><ul class="gr"></ul><h3>Що варто уточнити</h3><ul class="gp"></ul>';
+    d.querySelector(".sum").textContent=k.summary||"";
+    var b2=d.querySelector(".bn");
+    (k.sections||[]).forEach(function(s){var x=document.createElement("div");x.className="low";var e=document.createElement("em");e.textContent=s.title;var t=document.createElement("small");t.textContent=s.text;x.appendChild(e);x.appendChild(t);b2.appendChild(x)});
+    [["gr",k.growth],["gp",k.gaps]].forEach(function(p){var u=d.querySelector("."+p[0]);(p[1]&&p[1].length?p[1]:["—"]).forEach(function(w){var li=document.createElement("li");li.textContent=w;u.appendChild(li)})});
+    return d;
+  }
+  d.innerHTML='<div class="qn">Твій цифровий паспорт</div><div class="bn"></div><h3>На що звернути увагу</h3><ul></ul>';
+  var bn=d.querySelector(".bn");
+  k.items.forEach(function(it){var x=document.createElement("div");x.className="low";
+    [["em",it.label],["b",it.element],["small",it.mirror]].forEach(function(p){if(!p[1])return;var e=document.createElement(p[0]);e.textContent=p[1];x.appendChild(e)});bn.appendChild(x)});
+  var ul=d.querySelector("ul");
+  (k.weak.length?k.weak:["Явних прогалин у відповідях не видно."]).forEach(function(w){var li=document.createElement("li");li.textContent=w;ul.appendChild(li)});
+  return d;
+}
+function renderAll(){
+  Array.prototype.slice.call(box.querySelectorAll(".row")).forEach(function(n){n.remove()});
+  S.log.forEach(function(m){box.appendChild(renderMsg(m))});toEnd();
+}
+/* додати повідомлення; щойно людина пише сама — старі непотиснуті кнопки зникають (як у чаті, де відповідь важливіша за меню) */
+function add(m){
+  S.log.forEach(function(o){if(o.kb&&!o.pick){o.kb=null;refresh(o)}});
+  m.id=++S.n;S.log.push(m);box.appendChild(renderMsg(m));toEnd();save();return m;
+}
+var typEl=null;
+function typing(on,label){
+  if(typEl){typEl.remove();typEl=null}
+  $("status").textContent="ШІ-помічник · онлайн";$("status").className="";
+  if(!on)return;
+  typEl=document.createElement("div");typEl.className="row b";
+  typEl.innerHTML='<div class="bub'+(label?" tl":"")+'">'+(label?esc(label):'<span class="typ"><i></i><i></i><i></i></span>')+'</div>';
+  box.appendChild(typEl);toEnd();$("status").textContent="друкує…";$("status").className="ty";
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+/* повідомлення бота із «друкує…» */
+function bot(t,kb,opt){
+  opt=opt||{};
+  typing(true);
+  return sleep(opt.wait||(300+Math.min(t?t.length:0,300)*2)).then(function(){typing(false);return add({w:"b",t:t,kb:kb||null,card:opt.card||null})});
+}
+function user(t){return add({w:"u",t:t})}
+/* всі дії — по черзі, щоб швидкі натискання не змішувались */
+var chain=Promise.resolve();
+function run(fn){chain=chain.then(fn).catch(function(e){typing(false);if(window.console)console.error(e)});return chain}
+function setErr(t){$("err").textContent=t||""}
+
+/* ===== Меню ===== */
+var MENU_BTN={t:"🏠 В меню",d:"menu"};
+function menuKb(){
+  var kb=[];
+  if(S.diag&&!S.diag.done)kb.push([{t:"▶️ Продовжити діагностику",d:"diag_go"}]);
+  kb.push([{t:S.v.card?"📘 Мій цифровий паспорт":S.v.items.length||S.v.turns.length?"▶️ Продовжити 5 запитань":"📘 Створити цифровий паспорт",d:"v"}]);
+  DIRECTIONS.forEach(function(d){kb.push([{t:d.label,d:"dir:"+d.id}])});
+  kb.push([{t:"Дізнатися більше про For You",d:"more"}]);
+  kb.push([{t:"❓ Часті питання",d:"faq"}]);
+  if(S.v.card||S.v.items.length||S.v.turns.length||S.lead||S.diag)kb.push([{t:"🆕 Почати новий сеанс",d:"new_session"}]);
+  return kb;
+}
+/* новий сеанс: чиста розмова й новий номер відвідувача (старий паспорт і заявка лишаються в команди) */
+function newSession(note){
+  if(watchT){clearTimeout(watchT);watchT=null}
+  S=fresh();S.ver=ST_VER;sid=uuid();LS.set("sid",sid);save();
+  var keep=[].filter.call($("msgs").querySelectorAll(".sys"),function(x){return /Тестовий режим/.test(x.textContent)});
+  $("msgs").innerHTML="";keep.forEach(function(x){$("msgs").appendChild(x)});renderAll();
+  if(note){var n=document.createElement("div");n.className="sys";n.textContent=note;$("msgs").appendChild(n)}
+  return showMenu(true);
+}
+function showMenu(first){
+  S.mode="menu";sync();
+  /* меню вже відкрите і кнопки ще не натиснуті — нове не додаємо (раніше «Обери, з чого почнемо» дублювалось) */
+  var L=S.log[S.log.length-1];
+  if(L&&L.kb&&!L.pick&&(L.t==="Обери, з чого почнемо:"||L.t===WELCOME)){var r=document.querySelector("#msgs > .row:last-child");if(r)r.scrollIntoView({block:"end",behavior:"smooth"});return Promise.resolve()}
+  return bot(first?WELCOME:"Обери, з чого почнемо:",menuKb());
+}
+
+/* ===== Анкета ===== */
+function qList(){return QBD[S.dir].concat([CONTACT_Q])}
+function askQ(){
+  var L=qList(),i=S.qi,last=i===L.length-1;
+  S.mode=last?"contact":"form";sync();
+  var t="<b>Питання "+(i+1)+" з "+L.length+"</b>\n\n"+L[i]+(last?"":"\n\n<i>Можна пропустити.</i>");
+  var kb=[];if(!last)kb.push([{t:"Пропустити ➡️",d:"skip"}]);kb.push([{t:"⬅️ Назад",d:"back"},MENU_BTN]);
+  api({action:"event",name:"form_step",v:S.dir+":"+(i+1)}).catch(function(){});
+  return bot(t,kb);
+}
+function submitLead(){
+  typing(true,"Надсилаю заявку…");
+  var a={};Object.keys(S.a).forEach(function(k){a[k]=S.a[k]});
+  return api({action:"submit",direction:S.dir,answers:a,name:S.name,contact:S.contact,dna_type:DNA_TYPE,dna_tasks:DNA_TASKS,hp:""}).then(function(r){
+    typing(false);S.lead={id:r.lead_id,code:r.code,gift:!!r.gift};save();return done();
+  }).catch(function(){
+    typing(false);
+    return bot("Не вдалося надіслати заявку. Твої відповіді збережені — натисни «Надіслати ще раз».",[[{t:"🔁 Надіслати ще раз",d:"resend"}],[MENU_BTN]]);
+  });
+}
+/* екран «Заявку прийнято» — як у боті */
+function done(){
+  S.mode="menu";sync();
+  var gift=S.lead.gift?"\n\n"+GIFT_TEXT:"";
+  var kb=[];if(!S.lead.dna&&!(S.diag&&S.diag.done&&S.diag.leadId===S.lead.id))kb.push([{t:DIAG_BTN,d:"diag_go"}]);kb.push([MENU_BTN]);
+  return bot("<b>Заявку прийнято</b> ✅\nНомер заявки: <code>"+S.lead.code+"</code>"+gift+"\n\nЩо далі: наш спеціаліст особисто вивчить твій запит і зв'яжеться з тобою за контактом, який ти залишив.",kb,{wait:700});
+}
+
+/* ===== Діагностика (5 тем + ШІ-уточнення, як у боті) ===== */
+function diagBase(text){
+  var D=S.diag,i=D.q;
+  D.turns=[{role:"ai",text:text}];save();
+  return bot("<b>Питання "+(i+1)+" з "+DIAG_Q.length+"</b>\n\n<b>"+DIAG_Q[i].title+"</b>\n"+text,[[MENU_BTN]]);
+}
+function diagStart(){
+  if(!S.lead)return showMenu();
+  var D=S.diag;
+  if(D&&D.done)return bot("Діагностику вже пройдено ✅",[[MENU_BTN]]);
+  S.mode="diag";sync();
+  if(D&&D.leadId===S.lead.id){/* продовжуємо з того ж місця: повторюємо останнє питання бота */
+    var last=null;D.turns.forEach(function(t){if(t.role==="ai")last=t});
+    if(!last)return diagAsk();
+    return bot(D.turns.length===1?"<b>Питання "+(D.q+1)+" з "+DIAG_Q.length+"</b>\n\n<b>"+DIAG_Q[D.q].title+"</b>\n"+last.text:last.text,[[MENU_BTN]]);
+  }
+  S.diag=D={leadId:S.lead.id,q:0,turns:[],items:[],prev:[],gift:S.lead.gift,done:false};save();
+  return bot((D.gift?GIFT_TEXT:DIAG_PAID_TEXT)+"\n\n"+DIAG_INTRO,null,{wait:700}).then(diagAsk);
+}
+function diagAsk(){
+  var D=S.diag;typing(true);
+  return api({action:"diag",lead_id:D.leadId,q:D.q,prev:D.prev,turns:[]}).then(function(r){typing(false);return diagBase(r.ask||DIAG_Q[D.q].text)})
+    .catch(function(){typing(false);return diagBase(DIAG_Q[D.q].text)});
+}
+function diagAnswer(v){
+  var D=S.diag;if(!D||D.done)return;
+  user(v);D.turns.push({role:"user",text:v});save();typing(true);
+  return api({action:"diag",lead_id:D.leadId,q:D.q,prev:D.prev,turns:D.turns}).then(function(r){
+    typing(false);
+    if(r.reply){D.turns.push({role:"ai",text:r.reply});save();return bot(r.reply,[[MENU_BTN]])}
+    return diagNext(r.closed||"ai");
+  }).catch(function(){
+    typing(false);D.turns.pop();save();
+    return bot("Не вдалося отримати відповідь. Надішли її ще раз, будь ласка 🙏",[[MENU_BTN]]);
+  });
+}
+function diagNext(closed){
+  var D=S.diag;
+  D.items.push({turns:D.turns,closed:closed});
+  D.prev.push(D.turns.filter(function(t){return t.role==="user"}).map(function(t){return t.text}).join(" / "));
+  D.q++;D.turns=[];save();
+  if(D.q>=DIAG_Q.length)return diagSave();
+  var p=closed==="error"?bot(DIAG_NEXT_ON_ERROR):Promise.resolve();
+  return p.then(diagAsk);
+}
+function diagSave(){
+  var D=S.diag;typing(true,"Зберігаю діагностику…");
+  return api({action:"diag_done",lead_id:D.leadId,items:D.items}).then(function(){
+    typing(false);D.done=true;S.mode="menu";sync();save();
+    return bot(DIAG_THANKS,[[MENU_BTN]]);
+  }).catch(function(){
+    typing(false);S.mode="menu";sync();
+    return bot("Не вдалося зберегти діагностику. Твої відповіді не загубилися — натисни «Надіслати ще раз».",[[{t:"🔁 Надіслати ще раз",d:"diag_save"}],[MENU_BTN]]);
+  });
+}
+
+/* ===== Цифровий паспорт: 5 запитань → уточнення (GPT один раз + Gemini) → дзеркало (Claude) → паспорт → кнопки =====
+   Та сама зв'язка, що в боті @ForYou_LOFJ_bot (мастер-специфікація 19.12). Стан тримає браузер, сервер рахує. */
+var V_MAX_FU=5,V_NEXT_FROM=3,FREE_Q=3,DEEP_PRICE="$150",BOT_LINK="https://t.me/ForYou_LOFJ_bot";
+var FAQ="❓ <b>Часті питання</b>\n\n<b>Чи підходить для будь-якої ніші?</b>\nТак. Послуги, торгівля, виробництво, експерти, онлайн-проєкти. Питання підлаштовуються під твої відповіді, тому паспорт виходить саме про твій бізнес.\n\n<b>Скільки це займає часу?</b>\nЦифровий паспорт — близько 30 хвилин: 5 питань і кілька уточнень. Поглиблений розбір система збирає сама; коли буде готово, ми повідомимо.\n\n<b>А якщо бізнесу ще немає, тільки ідея?</b>\nМожна починати. Ті самі 5 питань допоможуть сформулювати ідею, а поглиблений розбір покаже, чи є попит, хто вже це робить і де вільне місце. Тільки за знайденими джерелами, без вигаданих цифр.";
+var REF_TEXT="Привіт! Я створив(-ла) «Цифровий паспорт бізнесу» у For You: 5 питань про бізнес — і чіткий розбір, де точки росту. Це безкоштовно, спробуй: "+BOT_LINK;
+function vHead(i){return "<b>Питання "+(i+1)+" з "+DIAG_Q.length+"</b>\n\n"}
+function vV(){var v=S.v;v.qtext=v.qtext||[];v.left=v.left==null?FREE_Q:v.left;return v}
+function vQText(i){return vV().qtext[i]||DIAG_Q[i].text}
+function vAsks(){return S.v.turns.filter(function(m){return m.role==="ai"}).length}
+function vKb(){
+  var v=S.v,kb=[];
+  if(vAsks()>=V_NEXT_FROM)kb.push([{t:"➡️ Перейти до наступного питання",d:"v_skip"}]);
+  var prev=v.items[v.items.length-1];
+  /* поправка дзеркала — під наступним питанням (кнопки під минулими репліками зникають) */
+  if(!v.turns.length&&prev&&prev.mirror&&!v.card)kb.push([{t:"✏️ Поправити дзеркало",d:"v_fix:"+(v.items.length-1)}]);
+  var row=[];if(!v.turns.length&&v.items.length)row.push({t:"⬅️ Назад",d:"v_back"});
+  row.push(MENU_BTN);kb.push(row);return kb;
+}
+/* знаки ядра: кожне питання має свій символ */
+function sign(n){if(window.fyCore)window.fyCore.sign(n)}
+var Q_SIGN=["box","target","compass","spark","money"];
+function vAsk(){
+  if(!S.v.turns.length&&S.v.items.length<DIAG_Q.length)sign(Q_SIGN[S.v.items.length]);
+  var v=vV(),i=v.items.length;
+  if(i>=DIAG_Q.length)return vFinish();
+  S.mode="v";sync();
+  api({action:"event",name:"q_step",v:String(i+1)}).catch(function(){});
+  var last=v.turns[v.turns.length-1];
+  return bot(last&&last.role==="ai"?esc(last.text):vHead(i)+"<b>"+DIAG_Q[i].title+"</b>\n"+esc(vQText(i)),vKb());
+}
+function vOpen(){
+  if(S.v.card)return bot("Твій цифровий паспорт вже готовий 👇",null,{wait:300}).then(function(){return bot(null,null,{card:S.v.card,wait:300})}).then(vAfter);
+  return vAsk();
+}
+/* що бачили моделі: попередні питання і поточне */
+function vPrev(){return S.v.items.map(function(x){return {qtext:x.qtext,turns:x.turns,mirror:x.mirror,note:x.note,fix:x.fix}})}
+function vBody(extra){var v=S.v,i=v.items.length,b={q:i,qtext:vQText(i),turns:v.turns,prev:vPrev()};for(var k in extra)b[k]=extra[k];return b}
+function vFail(){typing(false);return bot("Не вдалося отримати відповідь. Надішли її ще раз, будь ласка 🙏",vKb())}
+function vAnswer(t){
+  var v=vV();if(v.items.length>=DIAG_Q.length)return;
+  user(t);
+  if(v.fixing!=null&&v.items[v.fixing]){/* поправка до дзеркала */
+    var it=v.items[v.fixing];it.fix=((it.fix?it.fix+" / ":"")+t).slice(0,2000);v.fixing=null;save();
+    return bot("Дякую, врахую це в паспорті ✅",null,{wait:400}).then(vAsk);
+  }
+  v.turns.push({role:"user",text:t});save();sign("like");
+  if(v.clarify||vAsks()>=V_MAX_FU)return vNext();
+  typing(true);
+  return api(vBody({action:"pq",gpt:v.gpt,gem_checks:v.gem||0})).then(function(r){
+    typing(false);
+    if(r.gpt!==undefined&&r.gpt!==null)v.gpt=r.gpt;if(r.gem_checks!=null)v.gem=r.gem_checks;
+    if(r.ask){v.turns.push({role:"ai",text:r.ask});save();return bot(esc(r.ask),vKb())}
+    save();return vNext();
+  }).catch(function(){v.turns.pop();save();return vFail()});
+}
+/* перехід: Gemini → GPT → Claude → перевірка Gemini (≈10–60 с) */
+function vNext(){
+  var v=S.v,i=v.items.length,last=i===DIAG_Q.length-1;
+  if(!v.turns.length)return vAsk();
+  typing(true,"Обдумую твої відповіді… ⏳");
+  return api(vBody({action:"pq_next",clarified:!!v.clarify})).then(function(r){
+    typing(false);
+    if(r.clarify&&!v.clarify){v.clarify=true;v.turns.push({role:"ai",text:r.clarify});save();return bot(esc(r.clarify),[[MENU_BTN]])}
+    v.items.push({qtext:vQText(i),turns:v.turns,mirror:r.mirror||"",note:r.note||"",gap:r.gap||"",fix:""});
+    v.turns=[];v.gpt=null;v.gem=0;v.clarify=false;
+    if(r.next&&!last){v.qtext[i+1]=r.next;sign("idea")}
+    save();
+    if(r.mirror)sign("mirror");
+    var p=r.mirror?bot("👂 <b>Що я почув</b>\n"+esc(r.mirror),null,{wait:500}):Promise.resolve();
+    return p.then(vAsk);
+  }).catch(function(){
+    typing(false);
+    return bot("Не вдалося обдумати відповідь. Спробуй ще раз 🙏",[[{t:"🔁 Спробувати ще раз",d:"v_skip"}],[MENU_BTN]]);
+  });
+}
+function vSkip(){if(!S.v.turns.length)return vAsk();return vNext()}
+function vBack(){var v=S.v;if(v.card||!v.items.length)return vOpen();v.items.pop();v.turns=[];v.clarify=false;save();return vAsk()}
+function vFix(i){var v=S.v;if(!v.items[i])return vAsk();v.fixing=i;S.mode="v";sync();save();
+  return bot("Напиши, що в цьому дзеркалі не так чи що додати — я врахую це в паспорті.",[[MENU_BTN]])}
+function vFinish(){
+  var v=S.v;S.mode="menu";sync();typing(true,"Складаю твій цифровий паспорт… ⏳");
+  return api({action:"pq_finish",prev:vPrev()}).then(function(r){
+    typing(false);v.card=r.card;v.card_id=r.card_id;v.left=r.free==null?FREE_Q:r.free;save();
+    api({action:"event",name:"card_shown"}).catch(function(){});
+    sign("pass");
+    return bot(null,null,{card:r.card,wait:200}).then(vAfter);
+  }).catch(function(){
+    typing(false);
+    return bot("Не вдалося скласти цифровий паспорт. Відповіді збережені — спробуй ще раз.",[[{t:"🔁 Спробувати ще раз",d:"v_retry"}],[MENU_BTN]]);
+  });
+}
+function passKb(){return [
+  [{t:"💰 Де гроші?",d:"ask:money"},{t:"🧐 Що скаже скептик?",d:"ask:skeptic"}],
+  [{t:"✍️ Своє питання до паспорта",d:"ask:own"}],
+  [{t:"🔬 Поглиблений розбір",d:"deep"}],
+  [{t:"🤝 Порекомендувати знайомому",d:"ref"}],
+  [{t:"⬇️ Завантажити паспорт",d:"dl"}],
+  [{t:"🔁 Почати заново",d:"v_new"},MENU_BTN]]}
+function vAfter(){
+  S.mode="menu";sync();
+  return bot("<i>Це безкоштовний зріз. Можеш поставити до паспорта ще "+vV().left+" пит. або замовити поглиблений розбір: дослідження ринку, аудиторії й конкурентів під твій паспорт — тільки за знайденими джерелами.</i>",passKb());
+}
+var ASK_T={money:"💰 Де гроші?",skeptic:"🧐 Що скаже скептик?",own:"✍️ Відповідь на твоє питання"};
+function vAskP(kind,q){
+  var v=vV();if(!v.card)return vOpen();
+  if(v.left<=0)return bot("У безкоштовному зрізі — "+FREE_Q+" питання до паспорта, їх уже використано. Більше відповідей і дослідження ринку — у поглибленому розборі.",[[{t:"🔬 Поглиблений розбір",d:"deep"}],[MENU_BTN]]);
+  if(kind==="own"&&!q){S.mode="vask";sync();return bot("Напиши своє питання до паспорта одним повідомленням.",[[MENU_BTN]])}
+  S.mode="menu";sync();typing(true,"Думаю над відповіддю… ⏳");
+  return api({action:"ask",card_id:v.card_id,kind:kind,q:q||""}).then(function(r){
+    typing(false);
+    if(r.limit){v.left=0;save();return vAskP(kind,q)}
+    v.left=r.left;save();
+    return bot("<b>"+ASK_T[kind]+"</b>\n\n"+esc(r.answer)+"\n\n<i>Залишилось питань до паспорта: "+r.left+".</i>",passKb());
+  }).catch(function(){typing(false);return bot("Не вдалося відповісти — спробуй ще раз за хвилину.",passKb())});
+}
+/* скачування: тільки коли команда For You дозволила (кнопка в Telegram у адміна) */
+function vDownload(){
+  var v=vV();if(!v.card)return vOpen();
+  typing(true,"Перевіряю… ⏳");
+  return api({action:"card_status",card_id:v.card_id,want:"dl"}).then(function(r){
+    typing(false);
+    if(!r.download){S.dlWait=true;save();setTimeout(watchStatus,0);}else{S.dlWait=false;save()}
+    if(!r.download)return bot("📨 Запит на скачування надіслано команді For You. Щойно команда дозволить — тут з'явиться повідомлення «✅ Дозволено» з кнопкою для завантаження.\n\nА поки паспорт завжди тут, у чаті: відкрий цю сторінку з того ж пристрою.",passKb());
+    var k=v.card,t=["ЦИФРОВИЙ ПАСПОРТ БІЗНЕСУ","For You by LOFJ",new Date().toLocaleDateString("uk-UA"),"",k.summary||""];
+    (k.sections||[]).forEach(function(s){t.push("",String(s.title).toUpperCase(),s.text)});
+    if((k.growth||[]).length){t.push("","ДЕ ТВОЇ ТОЧКИ РОСТУ");k.growth.forEach(function(g){t.push("• "+g)})}
+    if((k.gaps||[]).length){t.push("","ЩО ВАРТО УТОЧНИТИ");k.gaps.forEach(function(g){t.push("• "+g)})}
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t.join("\n")],{type:"text/plain;charset=utf-8"}));
+    a.download="Цифровий-паспорт-бізнесу.txt";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+    return bot("Готово — паспорт завантажено файлом «Цифровий-паспорт-бізнесу.txt» (шукай у «Завантаженнях»).",passKb());
+  }).catch(function(e){typing(false);
+    if(String(e&&e.message)==="card")return newSession("Сервер не знайшов цей паспорт — починаємо новий сеанс.");
+    return bot("Не вдалося перевірити — спробуй ще раз за хвилину.",passKb())});
+}
+function vDeep(){
+  if(!S.v.card)return vOpen();
+  if(S.lead&&S.lead.dna===S.v.card_id&&S.deep)return vDeepStatus();
+  return bot("🔬 <b>Поглиблений розбір</b>\n\nДослідження ринку, аудиторії й конкурентів під твій паспорт — тільки за знайденими джерелами, з перевіреними посиланнями. Далі — 2–3 концепти, перевірка скептиком і картка гіпотези з тестом на 7 днів.\n\nВартість — <b>"+DEEP_PRICE+"</b>. Безкоштовно — за рішенням команди For You.",
+    [[{t:"💳 Замовити за "+DEEP_PRICE,d:"deep:paid"}],[{t:"🎁 Хочу безкоштовно",d:"deep:free"}],[{t:"⬅️ До паспорта",d:"v"}]]);
+}
+/* статус розбору: рішення приймає команда For You (кнопки в Telegram) */
+var DEEP_ST={
+  wait:"⏳ Запит на поглиблений розбір <code>{c}</code> на розгляді. Рішення команди For You з'явиться тут, а також ми напишемо за контактом, який ти залишив.",
+  ok:"✅ Поглиблений розбір <code>{c}</code> дозволено. Команда For You готує дослідження ринку, аудиторії й конкурентів під твій паспорт — результат надішлемо за твоїм контактом.",
+  no:"Дякуємо за запит <code>{c}</code>. Зараз ми не можемо взяти поглиблений розбір безкоштовно. Можна замовити його за "+DEEP_PRICE+" — або повернутися до паспорта."};
+function vDeepStatus(){
+  typing(true,"Перевіряю статус… ⏳");
+  return api({action:"card_status",card_id:S.v.card_id}).then(function(r){
+    typing(false);var st=DEEP_ST[r.deep]?r.deep:"wait";if(st!=="wait"){S.deepDone=true;save()}
+    var kb=[[{t:"🔄 Оновити статус",d:"deep"}],[{t:"⬅️ До паспорта",d:"v"}],[MENU_BTN]];
+    if(st==="no"&&S.deep!=="paid")kb.unshift([{t:"💳 Замовити за "+DEEP_PRICE,d:"deep:paid"}]);
+    if(st==="ok")kb.shift();
+    return bot(DEEP_ST[st].replace("{c}",S.lead.code),kb);
+  }).catch(function(e){typing(false);
+    if(String(e&&e.message)==="card")return newSession("Цей запит більше не знайдено на сервері — почнемо новий сеанс.");
+    return bot("Запит уже надіслано: <code>"+S.lead.code+"</code>. Не вдалося перевірити статус — спробуй пізніше.",[[{t:"⬅️ До паспорта",d:"v"}],[MENU_BTN]])});
+}
+/* сайт сам перевіряє рішення команди (скачування, розбір) і повідомляє клієнта — не треба натискати навмання */
+var watchT=null;
+function watchPending(){return !!(S.v&&S.v.card_id&&(S.dlWait||(S.lead&&S.lead.dna===S.v.card_id&&S.deep&&!S.deepDone)))}
+function watchStatus(){
+  if(watchT){clearTimeout(watchT);watchT=null}
+  if(!watchPending()||!window.FORYOU_API)return;
+  watchT=setTimeout(function(){
+    if(document.hidden||typEl)return watchStatus();
+    api({action:"card_status",card_id:S.v.card_id}).then(function(r){
+      if(S.dlWait&&r.download){S.dlWait=false;save();
+        bot("✅ <b>Команда For You дозволила завантажити твій паспорт.</b>\nНатисни кнопку — файл збережеться на пристрій.",[[{t:"⬇️ Завантажити паспорт",d:"dl"}],[{t:"⬅️ До паспорта",d:"v"}],[MENU_BTN]])}
+      if(S.deep&&!S.deepDone&&(r.deep==="ok"||r.deep==="no")){S.deepDone=true;save();
+        var kb=[[{t:"⬅️ До паспорта",d:"v"}],[MENU_BTN]];if(r.deep==="no"&&S.deep!=="paid")kb.unshift([{t:"💳 Замовити за "+DEEP_PRICE,d:"deep:paid"}]);
+        bot("🔔 "+DEEP_ST[r.deep].replace("{c}",S.lead.code),kb)}
+      watchStatus();
+    }).catch(function(e){if(String(e&&e.message)!=="card")watchStatus()});
+  },15000);
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)watchStatus()});
+function vDeepContact(kind){
+  S.deep=kind;S.mode="vcontact";sync();save();
+  return bot((kind==="paid"?"Залиш контакт — ми надішлемо реквізити для оплати і відкриємо розбір після неї.":"Залиш контакт — команда For You розгляне запит і напише тобі рішення.")+
+    "\n\n"+CONTACT_Q+"\n\n<i>Надсилаючи контакт, ти погоджуєшся, що команда For You зв'яжеться з тобою щодо розбору.</i>",[[{t:"⬅️ Назад",d:"deep"},MENU_BTN]]);
+}
+function vRef(){
+  sign("deal");
+  return bot("🤝 <b>Порекомендувати знайомому</b>\n\nСкопіюй і перешли знайомому — так ми не отримуємо чужих даних, а він сам вирішить, чи пробувати:\n\n<i>"+esc(REF_TEXT)+"</i>",[[{t:"📋 Скопіювати повідомлення",d:"ref_copy"}],[{t:"⬅️ До паспорта",d:"v"},MENU_BTN]]);
+}
+function dnaSend(c){
+  typing(true,"Надсилаю запит…");
+  return api({action:"finish",card_id:S.v.card_id,name:c.name,contact:c.contact,deep:S.deep||"",hp:""}).then(function(r){
+    typing(false);S.lead={id:r.lead_id,code:r.code,gift:false,dna:S.v.card_id};S.contact=c.contact;S.name=c.name;S.deepDone=false;save();setTimeout(watchStatus,0);
+    S.mode="menu";sync();
+    sign("heart");
+    return bot("<b>Запит прийнято</b> ✅\nНомер: <code>"+r.code+"</code>\n\n"+(S.deep==="paid"?"Ми напишемо тобі реквізити для оплати "+DEEP_PRICE+". Після оплати відкриємо поглиблений розбір.":"Команда For You розгляне запит і напише тобі рішення за контактом, який ти залишив."),[[{t:"🔄 Статус розбору",d:"deep"}],[{t:"⬅️ До паспорта",d:"v"}],[MENU_BTN]],{wait:700});
+  }).catch(function(){
+    typing(false);S.pendingDna=c;save();
+    return bot("Не вдалося надіслати запит. Натисни «Надіслати ще раз».",[[{t:"🔁 Надіслати ще раз",d:"dna_resend"}],[MENU_BTN]]);
+  });
+}
+
+/* ===== Результат тесту ДНК (повернення з dna/) ===== */
+function testResult(){
+  var T=TYPES[DNA_TYPE];
+  var tasks=DNA_TASKS.split("").filter(function(x){return TASKN[x]}).map(function(x,i){return (i+1)+". "+TASKN[x]}).join("\n");
+  S.mode="menu";sync();
+  return bot("<b>Результат тесту: "+T[0]+" "+T[1]+"</b>\n\n"+T[2]+(tasks?"\n\nТоп-3 задачі, з яких варто почати:\n"+tasks:"")+"\n\nРозкажи про справу — і ми безкоштовно розберемо, як це зробити саме в тебе. Займе хвилину.",
+    [[{t:"📨 Отримати безкоштовний розбір",d:"res_go"}],[{t:"Пройти тест ще раз",url:"dna/"}],[MENU_BTN]]);
+}
+
+/* ===== Дії кнопок ===== */
+function press(m,x){
+  if(m.pick)return;
+  /* копіювання — прямо в натисканні, інакше браузер не дозволить */
+  if(x.d==="ref_copy"&&navigator.clipboard)navigator.clipboard.writeText(REF_TEXT).catch(function(){});
+  m.pick=x.d;save();refresh(m);
+  run(function(){return act(x.d)});
+}
+function act(d){
+  setErr("");
+  if(d==="menu")return showMenu(false);
+  if(d==="new_session")return newSession("Новий сеанс — починаємо з чистого аркуша.");
+  if(d.indexOf("dir:")===0){S.dir=d.slice(4);S.qi=0;S.a={};S.name="";S.contact="";save();api({action:"event",name:"dir_open",v:S.dir}).catch(function(){});return askQ()}
+  if(d==="res_go"){S.dir="dna";S.qi=0;S.a={};save();return askQ()}
+  if(d==="skip"){delete S.a["a"+(S.qi+1)];S.qi++;save();return askQ()}
+  if(d==="back"){if(S.qi>0){S.qi--;save();return askQ()}return showMenu(false)}
+  if(d==="more"){S.mode="menu";sync();return bot("Що тобі цікаво дізнатися?",[[{t:"Про компанію",d:"about"}],[MENU_BTN]])}
+  if(d==="about")return bot(ABOUT,[[{t:"⬅️ Назад",d:"more"},MENU_BTN]]);
+  if(d==="resend")return submitLead();
+  if(d==="diag_go")return diagStart();
+  if(d==="diag_save")return diagSave();
+  if(d==="v")return vOpen();
+  if(d==="v_skip")return vSkip();
+  if(d==="v_back")return vBack();
+  if(d==="v_retry")return vFinish();
+  if(d==="v_start")return vAsk();
+  if(d==="v_new"){S.v=freshV();S.deep="";S.dlWait=false;S.deepDone=false;save();return vAsk()}
+  if(d.indexOf("v_fix:")===0)return vFix(Number(d.slice(6)));
+  if(d.indexOf("ask:")===0)return vAskP(d.slice(4));
+  if(d==="deep")return vDeep();
+  if(d==="deep:paid"||d==="deep:free")return vDeepContact(d.slice(5));
+  if(d==="ref")return vRef();
+  if(d==="dl")return vDownload();
+  if(d==="ref_copy")return bot("Скопійовано ✅ Перешли знайомому в будь-якому месенджері.",[[{t:"⬅️ До паспорта",d:"v"},MENU_BTN]],{wait:200});
+  if(d==="faq")return bot(FAQ,[[MENU_BTN]]);
+  if(d==="dna_resend"){var c=S.pendingDna;if(c)return dnaSend(c);return showMenu(false)}
+  return showMenu(false);
+}
+
+/* ===== Введення тексту ===== */
+function say(){
+  var v=inp.value.trim();
+  if(!v||inp.disabled)return;
+  if(S.mode==="contact"||S.mode==="vcontact"){
+    var c=parseContact(v);
+    inp.value="";grow();
+    return run(function(){
+      user(v);
+      if(!c)return bot("Не бачу контакту. Напиши ім'я та телефон, @telegram або e-mail — інакше ми не зможемо з тобою зв'язатися 🙏",[[{t:"⬅️ Назад",d:S.mode==="contact"?"back":"deep"},MENU_BTN]]);
+      if(S.mode==="contact"){S.name=c.name;S.contact=c.contact;save();return submitLead()}
+      return dnaSend(c);
+    });
+  }
+  inp.value="";grow();
+  if(S.mode==="form")return run(function(){user(v);S.a["a"+(S.qi+1)]=v;S.qi++;save();return askQ()});
+  if(S.mode==="v")return run(function(){return vAnswer(v)});
+  if(S.mode==="vask")return run(function(){user(v);return vAskP("own",v)});
+  if(S.mode==="diag")return run(function(){return diagAnswer(v)});
+}
+/* стан поля введення за режимом */
+function sync(){
+  var m=S.mode,on=m==="form"||m==="contact"||m==="vcontact"||m==="v"||m==="diag"||m==="vask";
+  inp.disabled=!on;sendB.disabled=!on;
+  inp.placeholder=({form:"Твоя відповідь…",contact:"Ім'я та телефон або @telegram…",vcontact:"Ім'я та телефон або @telegram…",diag:"Напиши відповідь…",v:"Напиши відповідь…",vask:"Твоє питання до паспорта…"})[m]||"Обери кнопку вище ☝️";
+  if(on&&!matchMedia("(pointer:coarse)").matches)inp.focus();
+}
+function grow(){inp.style.height="auto";inp.style.height=Math.min(inp.scrollHeight+2,140)+"px"}
+sendB.onclick=say;
+inp.addEventListener("input",grow);
+inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&!matchMedia("(pointer:coarse)").matches){e.preventDefault();say()}});
+$("menu-top").onclick=function(){run(function(){return act("menu")})};
+
+/* ===== Старт ===== */
+api({action:"start",source:SOURCE,dna_type:DNA_TYPE,dna_tasks:DNA_TASKS}).then(function(r){
+  /* тестовий режим сервера (безкоштовний ключ Gemini): попередження тестерам */
+  /* сервер перезапустили й старого паспорта в нього вже немає — не тягнемо вчорашній сеанс */
+  if(window.FORYOU_API&&S.v.card_id)api({action:"card_status",card_id:S.v.card_id}).catch(function(e){
+    if(String(e&&e.message)==="card")run(function(){return newSession("Попередній сеанс завершено на сервері — починаємо новий.")});
+  });
+  if(r&&r.test){var n=document.createElement("div");n.className="sys";n.textContent="Тестовий режим: ШІ працює на безкоштовному ключі. Не вводь конфіденційні дані бізнесу й клієнтів — імена, телефони, суми, назви. Відповідай коротко й загально.";$("msgs").insertBefore(n,$("msgs").firstChild)}
+}).catch(function(){});
+renderAll();sync();setTimeout(watchStatus,3000);
+if(!S.log.length){
+  if(SOURCE==="dna"&&DNA_TYPE)run(function(){return bot(WELCOME,null,{wait:200}).then(testResult)});
+  else run(function(){S.mode="menu";sync();sign("fy");return bot(HELLO,[[{t:"Почнемо! 🚀",d:"v_start"}]],{wait:200})});
+}else if(SOURCE==="dna"&&DNA_TYPE&&!S.testShown){S.testShown=1;save();run(testResult)}
+
+/* тестові хуки для перевірки в браузері */
+window.__fy={S:function(){return S},say:function(t){inp.value=t;say()},press:function(d){var m=null,x=null;S.log.forEach(function(o){(o.kb||[]).forEach(function(r){r.forEach(function(k){if(k.d===d&&!o.pick){m=o;x=k}})})});if(m)press(m,x);return !!m},sid:sid};
+</script>
+<script>
+/* Сфера: ховає минулі репліки та змінює стан під розмову */
+(function(){
+  var box=document.getElementById("msgs"),hero=document.getElementById("hero"),last=null,t;
+  /* сфера «слухає», поки клієнт пише */
+  var inp=document.getElementById("inp");
+  inp.addEventListener("input",function(){if(hero.dataset.mood==="think")return;clearTimeout(t);hero.dataset.mood=inp.value.trim()?"listen":"idle"});
+  function sync(){
+    var rows=box.querySelectorAll(":scope > .row"),cut=-1,i;
+    for(i=0;i<rows.length;i++)if(rows[i].classList.contains("u")||rows[i].querySelector(".dead"))cut=i;
+    for(i=0;i<rows.length;i++)rows[i].classList.toggle("old",i<=cut&&cut<rows.length-1);
+    var end=rows[rows.length-1];if(!end||end===last)return;last=end;clearTimeout(t);
+    if(end.querySelector(".typ,.tl")){hero.dataset.mood="think";return}
+    if(end.classList.contains("u"))return;
+    var won=/Заявку прийнято|Дякуємо/.test(box.textContent.slice(-400));
+    hero.dataset.mood=won?"happy":"talk";
+    /* світиться стільки, скільки «читається» репліка */
+    t=setTimeout(function(){hero.dataset.mood="idle"},won?2500:Math.min(7000,Math.max(3500,end.textContent.length*40)));
+  }
+  new MutationObserver(sync).observe(box,{childList:true});sync();
+})();
+</script>
+<script>
+/* Ядро For You: ~600 світних частинок. Спокій — дихає кулею; слухає — стискається;
+   думає — розбирається й складає незвичні форми; відповідає — збирається у знайомий знак */
+(function(){
+  var cv=document.getElementById("fai"),hero=document.getElementById("hero");if(!cv||!cv.getContext)return;
+  var x=cv.getContext("2d"),N=600,TAU=Math.PI*2,rnd=Math.random,W=0,R=1,dpr=1;
+  function size(){var r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=Math.max(80,r.width);cv.width=W*dpr;cv.height=W*dpr;R=W*.27}
+  size();window.addEventListener("resize",size);
+  function sphere(i){var k=i+.5,ph=Math.acos(1-2*k/N),th=Math.PI*(1+Math.sqrt(5))*k;return[Math.cos(th)*Math.sin(ph),Math.sin(th)*Math.sin(ph),Math.cos(ph)]}
+  function torus(i){var a=(i%30)/30*TAU,b=Math.floor(i/30)/(N/30)*TAU;return[(.84+.3*Math.cos(a))*Math.cos(b),.3*Math.sin(a),(.84+.3*Math.cos(a))*Math.sin(b)]}
+  function knot(i){var t=i/N*TAU,r=Math.cos(5*t)+2.2;return[r*Math.cos(3*t)*.34,r*Math.sin(3*t)*.34,-Math.sin(5*t)*.45]}
+  function star(i){var p=sphere(i),s=1+.85*Math.pow(Math.abs(Math.sin(5*Math.atan2(p[1],p[0]))*Math.cos(3*Math.acos(p[2]))),3);return p.map(function(c){return c*s*.8})}
+  function cube(){var a=rnd()*2-1,b=rnd()*2-1,f=Math.floor(rnd()*6),m=[[1,a,b],[-1,a,b],[a,1,b],[a,-1,b],[a,b,1],[a,b,-1]][f];return m.map(function(c){return c*.7})}
+  function dust(){return[(rnd()-.5)*3.6,(rnd()-.5)*3,(rnd()-.5)*3]}
+  var GL={like:"\u{1F44D}",idea:"\u{1F4A1}",mirror:"\u{1F441}",grow:"\u{1F4C8}",pass:"\u{1F4D8}",heart:"\u2764\uFE0F",deal:"\u{1F91D}",fy:"FY",
+    box:"\u{1F4E6}",target:"\u{1F3AF}",compass:"\u{1F9ED}",spark:"\u2728",money:"\u20B4"},cache={};
+  function glyph(k){if(cache[k])return cache[k];var o=document.createElement("canvas");o.width=o.height=160;var c=o.getContext("2d");
+    c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";c.font=k==="fy"?"bold 96px Georgia,serif":k==="money"?"bold 130px Georgia,serif":"124px serif";c.fillText(GL[k],80,86);
+    var d=c.getImageData(0,0,160,160).data,p=[],i,y,q;for(y=0;y<160;y+=2)for(i=0;i<160;i+=2)if(d[(y*160+i)*4+3]>120)p.push([(i-80)/62,(y-80)/62]);
+    var out=[];for(i=0;i<N;i++){q=p[Math.floor(rnd()*p.length)]||[0,0];out.push([q[0],q[1],(rnd()-.5)*.18])}return cache[k]=out}
+  var P=[],T=[],i;for(i=0;i<N;i++){P.push(dust());T.push(sphere(i))}
+  function set(f){for(var i=0;i<N;i++)T[i]=f(i)}
+  var THINK=[torus,star,knot,cube],step=0,tm=0,t0=0,ry=0,rx=.35,flash=.6,queue=[],signT=-1,mood="idle";
+  window.fyCore={sign:function(k){if(!GL[k])return;queue.push(k);if(queue.length>2)queue.shift()}};
+  function frame(ts){var dt=Math.min(50,ts-(t0||ts));t0=ts;tm+=dt;
+    var m=hero.dataset.mood||"idle";
+    if(signT<0&&queue.length){var k=queue.shift(),g=glyph(k);for(var j=0;j<N;j++)T[j]=g[j].slice();signT=0;flash=1}
+    if(signT>=0){signT+=dt;if(signT>2300){signT=-1;mood="";}}
+    if(signT<0&&m!==mood){mood=m;tm=0;step=0;if(m==="think")set(dust);else set(sphere);if(m==="talk")flash=Math.max(flash,.7)}
+    if(signT<0&&mood==="think"&&tm>(step?2000:600)){set(THINK[step%THINK.length]);step++;tm=0}
+    var k2=signT>=0?.08:.055,j2;for(i=0;i<N;i++)for(j2=0;j2<3;j2++)P[i][j2]+=(T[i][j2]-P[i][j2])*k2;
+    var face=signT>=0;ry=face?ry*.88:ry+dt*(mood==="think"?.0009:.0004);rx=face?rx*.88:.35+Math.sin(ts*.0003)*.2;
+    var br=mood==="listen"?.88+Math.sin(ts*.005)*.03:mood==="idle"?1+Math.sin(ts*.002)*.07:1,sc=R*br,c=W/2;
+    x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,W);
+    var gr=x.createRadialGradient(c,c,4,c,c,W*.5);gr.addColorStop(0,"rgba(255,190,100,"+(.24+flash*.4)+")");gr.addColorStop(1,"rgba(255,190,100,0)");x.fillStyle=gr;x.fillRect(0,0,W,W);
+    var cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx),pts=[];
+    for(i=0;i<N;i++){var p=P[i],X=p[0]*sc,Y=p[1]*sc,Z=p[2]*sc,x1=X*cy+Z*sy,z1=-X*sy+Z*cy,y1=Y*cx-z1*sx,z2=Y*sx+z1*cx,s=W*1.4/(W*1.4+z2);pts.push([c+x1*s,c+y1*s,z2,s])}
+    pts.sort(function(a,b){return a[2]-b[2]});var dot=Math.max(1,W/150);
+    for(i=0;i<N;i++){var q=pts[i],a=.3+.7*(1-Math.min(1,Math.max(0,(q[2]/R+1)/2)));x.fillStyle="rgba(255,"+Math.round(200+40*a)+","+Math.round(120+90*a)+","+a+")";x.beginPath();x.arc(q[0],q[1],dot*(.8+.9*q[3]*a),0,TAU);x.fill()}
+    flash*=.95;requestAnimationFrame(frame)}
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
